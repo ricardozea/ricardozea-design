@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const PAGE_PASSWORD = "rula2026"; // Change this to your preferred password
-
 const BRIEF_REQUIREMENTS = [
   "Develop an original design concept of your choice.",
   "Demonstrate creativity through your choice of layout, colours, typography, and visual elements.",
@@ -158,6 +156,7 @@ export default function RulaAppraisalPage() {
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [passwordInput, setPasswordInput] = useState("");
   const [passwordError, setPasswordError] = useState(false);
+  const [isChecking, setIsChecking] = useState(false);
   const heroCtasRef = useRef(null);
 
   useEffect(() => {
@@ -196,16 +195,30 @@ export default function RulaAppraisalPage() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isPrototypeOpen]);
 
-  const handlePasswordSubmit = (e) => {
-    e.preventDefault();
-    if (passwordInput.trim() === PAGE_PASSWORD) {
+  const handlePasswordSubmit = async (e) => {
+  e.preventDefault();
+  setIsChecking(true);
+  setPasswordError(false);
+
+  try {
+    const res = await fetch("/api/rula-auth", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password: passwordInput }),
+    });
+
+    if (res.ok) {
       sessionStorage.setItem("rula_appraisal_unlocked", "true");
       setIsUnlocked(true);
-      setPasswordError(false);
     } else {
       setPasswordError(true);
     }
-  };
+  } catch {
+    setPasswordError(true);
+  } finally {
+    setIsChecking(false);
+  }
+};
 
   const handleOpenPrototype = (e) => {
     e.preventDefault();
@@ -272,7 +285,8 @@ export default function RulaAppraisalPage() {
 
             <button
               type="submit"
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#184E47] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-[#103833]"
+              disabled={isChecking}
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#184E47] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-[#103833] disabled:opacity-60"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -287,7 +301,7 @@ export default function RulaAppraisalPage() {
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                 <path d="M7 11V7a5 5 0 0 1 9.9-1" />
               </svg>
-              <span>Unlock</span>
+              <span>{isChecking ? "Checking..." : "Unlock Presentation"}</span>
             </button>
           </form>
         </div>
