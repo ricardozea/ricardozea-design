@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
+const PAGE_PASSWORD = "rula2026"; // Change this to your preferred password
+
 const BRIEF_REQUIREMENTS = [
   "Develop an original design concept of your choice.",
   "Demonstrate creativity through your choice of layout, colours, typography, and visual elements.",
@@ -153,9 +155,20 @@ const TYPE_SCALE = [
 export default function RulaAppraisalPage() {
   const [isPrototypeOpen, setIsPrototypeOpen] = useState(false);
   const [showStickyBar, setShowStickyBar] = useState(false);
+  const [isUnlocked, setIsUnlocked] = useState(false);
+  const [passwordInput, setPasswordInput] = useState("");
+  const [passwordError, setPasswordError] = useState(false);
   const heroCtasRef = useRef(null);
 
   useEffect(() => {
+    if (sessionStorage.getItem("rula_appraisal_unlocked") === "true") {
+      setIsUnlocked(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isUnlocked) return;
+
     const target = heroCtasRef.current;
     if (!target) return;
 
@@ -168,7 +181,7 @@ export default function RulaAppraisalPage() {
 
     observer.observe(target);
     return () => observer.disconnect();
-  }, []);
+  }, [isUnlocked]);
 
   useEffect(() => {
     if (!isPrototypeOpen) return;
@@ -183,10 +196,104 @@ export default function RulaAppraisalPage() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isPrototypeOpen]);
 
+  const handlePasswordSubmit = (e) => {
+    e.preventDefault();
+    if (passwordInput.trim() === PAGE_PASSWORD) {
+      sessionStorage.setItem("rula_appraisal_unlocked", "true");
+      setIsUnlocked(true);
+      setPasswordError(false);
+    } else {
+      setPasswordError(true);
+    }
+  };
+
   const handleOpenPrototype = (e) => {
     e.preventDefault();
     setIsPrototypeOpen(true);
   };
+
+  if (!isUnlocked) {
+    return (
+      <div className="rula-appraisal-scope flex min-h-dvh w-full items-center justify-center bg-[#F8F8F8] px-6 text-[#18201E] font-normal leading-[1.5]">
+        <style>{`
+          .rula-appraisal-scope h1 {
+            line-height: 1.2 !important;
+            margin-top: 0 !important;
+          }
+          .rula-appraisal-scope p {
+            line-height: 1.5;
+          }
+        `}</style>
+
+        <div className="w-full max-w-md rounded-2xl border border-[#E3E3D4] bg-[#FFFFF0] p-8 shadow-sm">
+          <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F4EE] text-[#184E47]">
+            <svg
+              viewBox="0 0 24 24"
+              className="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.25"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+          </div>
+
+          <h1 className="font-serif text-2xl font-bold text-[#18201E] leading-[1.2]">
+            Enter the password.
+          </h1>
+
+          <form onSubmit={handlePasswordSubmit} className="mt-6 space-y-4">
+            <div>
+              <label htmlFor="appraisal-password" className="sr-only">
+                Password
+              </label>
+              <input
+                id="appraisal-password"
+                type="password"
+                value={passwordInput}
+                onChange={(e) => {
+                  setPasswordInput(e.target.value);
+                  if (passwordError) setPasswordError(false);
+                }}
+                placeholder="Enter password"
+                autoFocus
+                className="w-full rounded-xl border border-[#E3E3D4] bg-[#F8F8F8] px-4 py-3 text-base text-[#18201E] focus:border-[#184E47] focus:outline-none"
+              />
+              {passwordError && (
+                <p className="mt-2 text-sm font-medium text-red-700" role="alert">
+                  Incorrect password. Please try again.
+                </p>
+              )}
+            </div>
+
+            <button
+              type="submit"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#184E47] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-[#103833]"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.25"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 9.9-1" />
+              </svg>
+              <span>Unlock</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="rula-appraisal-scope min-h-screen w-full bg-[#F8F8F8] text-[#18201E] font-normal leading-[1.5] selection:bg-[#184E47] selection:text-white">
@@ -252,7 +359,7 @@ export default function RulaAppraisalPage() {
           >
             <svg
               viewBox="0 0 24 24"
-              className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-1"
+              className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5"
               fill="none"
               stroke="currentColor"
               strokeWidth="2.25"
@@ -270,7 +377,7 @@ export default function RulaAppraisalPage() {
           >
             <svg
               viewBox="0 0 24 24"
-              className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-1"
+              className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5"
               fill="none"
               stroke="currentColor"
               strokeWidth="2.25"
@@ -307,7 +414,7 @@ export default function RulaAppraisalPage() {
           >
             <svg
               viewBox="0 0 24 24"
-              className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-1"
+              className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5"
               fill="none"
               stroke="currentColor"
               strokeWidth="2.25"
@@ -326,7 +433,7 @@ export default function RulaAppraisalPage() {
           >
             <svg
               viewBox="0 0 24 24"
-              className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-1"
+              className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5"
               fill="none"
               stroke="currentColor"
               strokeWidth="2.25"
@@ -345,7 +452,7 @@ export default function RulaAppraisalPage() {
       {/* Main Narrative Content */}
       <main id="rationale" className="mx-auto max-w-4xl space-y-16 px-6 pb-28 pt-12">
         {/* Section 1: Autonomous Execution & Brief Requirements */}
-        <section className="rounded-2xl border border-[#E3E3D4] bg-[#FFFFF0] p-8 sm:p-10 shadow-md">
+        <section className="rounded-2xl border border-[#E3E3D4] bg-[#FFFFF0] p-8 sm:p-10">
           <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#18201E] leading-[1.2]">
             Execution &amp; Creative Approach
           </h2>
@@ -354,7 +461,7 @@ export default function RulaAppraisalPage() {
             This entire product was designed and built from a concise four-bullet brief with minimal direction - demonstrating autonomous ownership, clear decision-making, and end-to-end execution without hand-holding:
           </p>
 
-          <ul className="mt-5 space-y-2.5 rounded-xl border border-[#E3E3D4] bg-[#F8F8F8] py-5 pr-5 !pl-[1.5rem] text-base font-normal text-[#18201E] leading-[1.5] shadow-sm">
+          <ul className="mt-5 space-y-2.5 rounded-xl border border-[#E3E3D4] bg-[#F8F8F8] py-5 pr-5 !pl-[1.5rem] text-base font-normal text-[#18201E] leading-[1.5]">
             {BRIEF_REQUIREMENTS.map((item) => (
               <li key={item} className="flex items-start gap-3">
                 <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#184E47]" />
@@ -371,7 +478,7 @@ export default function RulaAppraisalPage() {
             {STEPS.map((step) => (
               <div
                 key={step.label}
-                className="rounded-xl border border-[#E3E3D4] bg-[#F8F8F8] p-6 shadow-sm"
+                className="rounded-xl border border-[#E3E3D4] bg-[#F8F8F8] p-6"
               >
                 <span className="inline-block rounded-md bg-[#184E47] px-3 py-1 mb-4 leading-4 text-xs font-bold uppercase tracking-wider text-white">
                   {step.label}
@@ -407,8 +514,8 @@ export default function RulaAppraisalPage() {
 
           <div className="grid gap-6">
             {/* Typography Card */}
-            <div className="rounded-2xl border border-[#E3E3D4] bg-[#FFFFF0] p-6 shadow-md">
-              <span className="inline-block rounded-md bg-[#184E47] px-3 py-1 mb-3 text-xs font-bold uppercase tracking-wider text-white">
+            <div className="rounded-2xl border border-[#E3E3D4] bg-[#FFFFF0] p-6">
+              <span className="inline-block rounded-md bg-[#184E47] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
                 Pillar 1
               </span>
               <h3 className="mt-3 font-serif text-xl font-bold text-[#18201E] leading-[1.2]">
@@ -431,8 +538,8 @@ export default function RulaAppraisalPage() {
             </div>
 
             {/* Color Card */}
-            <div className="rounded-2xl border border-[#E3E3D4] bg-[#FFFFF0] p-6 shadow-md">
-              <span className="inline-block rounded-md bg-[#184E47] px-3 py-1 mb-3 text-xs font-bold uppercase tracking-wider text-white">
+            <div className="rounded-2xl border border-[#E3E3D4] bg-[#FFFFF0] p-6">
+              <span className="inline-block rounded-md bg-[#184E47] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
                 Pillar 2
               </span>
               <h3 className="mt-3 font-serif text-xl font-bold text-[#18201E] leading-[1.2]">
@@ -464,8 +571,8 @@ export default function RulaAppraisalPage() {
             </div>
 
             {/* Accessibility Card */}
-            <div className="rounded-2xl border border-[#E3E3D4] bg-[#FFFFF0] p-6 shadow-md">
-              <span className="inline-block rounded-md bg-[#184E47] px-3 py-1 mb-3 text-xs font-bold uppercase tracking-wider text-white">
+            <div className="rounded-2xl border border-[#E3E3D4] bg-[#FFFFF0] p-6">
+              <span className="inline-block rounded-md bg-[#184E47] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
                 Pillar 3
               </span>
               <h3 className="mt-3 font-serif text-xl font-bold text-[#18201E] leading-[1.2]">
@@ -518,7 +625,7 @@ export default function RulaAppraisalPage() {
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-[#E3E3D4] bg-[#FFFFF0] shadow-md">
+          <div className="overflow-x-auto rounded-2xl border border-[#E3E3D4] bg-[#FFFFF0]">
             <table className="w-full border-collapse text-left text-sm leading-[1.5]">
               <thead>
                 <tr className="border-b border-[#E3E3D4] bg-[#F8F8F8] text-[#18201E]">
@@ -553,7 +660,7 @@ export default function RulaAppraisalPage() {
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-[#E3E3D4] bg-[#FFFFF0] shadow-md">
+          <div className="overflow-x-auto rounded-2xl border border-[#E3E3D4] bg-[#FFFFF0]">
             <table className="w-full border-collapse text-left text-sm leading-[1.5]">
               <thead>
                 <tr className="border-b border-[#E3E3D4] bg-[#F8F8F8] text-[#18201E]">
@@ -582,7 +689,7 @@ export default function RulaAppraisalPage() {
         </section>
 
         {/* Section 5: Look Under the Hood (Figma Make Source & Prompts) */}
-        <section className="rounded-2xl border border-[#184E47]/25 bg-[#E6F4EE]/60 p-8 sm:p-10 shadow-md">
+        <section className="rounded-2xl border border-[#184E47]/25 bg-[#E6F4EE]/60 p-8 sm:p-10">
           <h2 className="font-serif text-2xl font-bold text-[#18201E] leading-[1.2]">
             Look Under the Hood (Prompts &amp; Code)
           </h2>
@@ -606,14 +713,13 @@ export default function RulaAppraisalPage() {
             <a
               href="https://www.figma.com/make/NNNd7daHfl6wLTiWbjaK3j/Rula---Product-Designer-Appraisal-Task?code-node-id=0-6&p=f&t=rG3fNKlEJHMLzByS-0&fullscreen=1"
               target="_blank"
-              title="Link opens a new tab"
               rel="noopener noreferrer"
               className="group rula-cta-primary inline-flex items-center justify-center gap-2 rounded-full bg-[#184E47] px-8 py-3 text-sm font-semibold hover:bg-[#103833] transition-colors"
             >
               <span>Open Source Project in Figma Make</span>
               <svg
                 viewBox="0 0 24 24"
-                className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-1"
+                className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2.25"
@@ -633,7 +739,7 @@ export default function RulaAppraisalPage() {
             >
               <svg
                 viewBox="0 0 24 24"
-                className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-1"
+                className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2.25"
@@ -661,7 +767,7 @@ export default function RulaAppraisalPage() {
 
           <div className="grid gap-6 sm:grid-cols-3">
             {/* Gemini */}
-            <div className="rounded-2xl border border-[#E3E3D4] bg-[#FFFFF0] p-6 shadow-md">
+            <div className="rounded-2xl border border-[#E3E3D4] bg-[#FFFFF0] p-6">
               <div className="flex flex-row items-center gap-3 sm:flex-col sm:items-start">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F4EE] text-[#184E47]">
                   <svg
@@ -694,7 +800,7 @@ export default function RulaAppraisalPage() {
             </div>
 
             {/* Figma Make */}
-            <div className="rounded-2xl border border-[#E3E3D4] bg-[#FFFFF0] p-6 shadow-md">
+            <div className="rounded-2xl border border-[#E3E3D4] bg-[#FFFFF0] p-6">
               <div className="flex flex-row items-center gap-3 sm:flex-col sm:items-start">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F4EE] text-[#184E47]">
                   <svg
@@ -735,7 +841,7 @@ export default function RulaAppraisalPage() {
             </div>
 
             {/* Devin */}
-            <div className="rounded-2xl border border-[#E3E3D4] bg-[#FFFFF0] p-6 shadow-md">
+            <div className="rounded-2xl border border-[#E3E3D4] bg-[#FFFFF0] p-6">
               <div className="flex flex-row items-center gap-3 sm:flex-col sm:items-start">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F4EE] text-[#184E47]">
                   <svg
@@ -797,11 +903,11 @@ export default function RulaAppraisalPage() {
               e.preventDefault();
               setIsPrototypeOpen(false);
             }}
-            className="rula-drawer-back inline-flex items-center gap-2 rounded-md bg-[#2c3432] px-3 py-1.5 font-medium hover:bg-[#3a4542] transition-colors"
+            className="group rula-drawer-back inline-flex items-center gap-2 rounded-md bg-[#2c3432] px-3 py-1.5 font-medium hover:bg-[#3a4542] transition-colors"
           >
             <svg
               viewBox="0 0 24 24"
-              className="h-4 w-4 shrink-0"
+              className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:-translate-x-0.5"
               fill="none"
               stroke="currentColor"
               strokeWidth="2.25"
@@ -819,12 +925,12 @@ export default function RulaAppraisalPage() {
             href="https://www.figma.com/make/NNNd7daHfl6wLTiWbjaK3j/Rula---Product-Designer-Appraisal-Task?code-node-id=0-6&p=f&t=rG3fNKlEJHMLzByS-0&fullscreen=1"
             target="_blank"
             rel="noopener noreferrer"
-            className="rula-drawer-make inline-flex items-center gap-2 rounded-md border border-[#81b6ae]/40 px-3 py-1.5 font-medium hover:bg-[#81b6ae]/10 transition-colors"
+            className="group rula-drawer-make inline-flex items-center gap-2 rounded-md border border-[#81b6ae]/40 px-3 py-1.5 font-medium hover:bg-[#81b6ae]/10 transition-colors"
           >
             <span>Open in Figma Make (Make a Copy)</span>
             <svg
               viewBox="0 0 24 24"
-              className="h-4 w-4 shrink-0"
+              className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               fill="none"
               stroke="currentColor"
               strokeWidth="2.25"
