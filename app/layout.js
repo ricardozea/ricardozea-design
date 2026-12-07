@@ -28,11 +28,11 @@ const alanSans = Alan_Sans({
 export const metadata = {
 	metadataBase: new URL('https://ricardozea.design'),
 	title: {
-		default: 'Ricardo Zea - Sr. Design Engineer',
+		default: 'Ricardo Zea - Sr. Product & UI/UX Designer',
 		template: '%s | Ricardo Zea',
 	},
 	description:
-		'Portfolio of Ricardo Zea, Sr. Design Engineer. 20+ years of experience in the industry. He will NOT design your PowerPoint template 😂.',
+		'Portfolio of Ricardo Zea, Sr. Product & UI/UX Designer. 20+ years of experience in the industry. He will NOT design your PowerPoint template 😂.',
 	keywords: [
 		'Ricardo Zea',
 		'Product Designer',
@@ -65,24 +65,24 @@ export const metadata = {
 		type: 'website',
 		url: '/',
 		siteName: 'Ricardo Zea',
-		title: 'Ricardo Zea - Sr. Design Engineer',
+		title: 'Ricardo Zea - Sr. Product & UI/UX Designer',
 		description:
-			'Portfolio of Ricardo Zea, Sr. Design Engineer. 20+ years of experience in the industry. He will NOT design your PowerPoint template 😂.',
+			'Portfolio of Ricardo Zea, Sr. Product & UI/UX Designer. 20+ years of experience in the industry. He will NOT design your PowerPoint template 😂.',
 		images: [
 			{
 				url: '/og.png',
 				width: 1200,
 				height: 630,
-				alt: 'Ricardo Zea - Sr. Design Engineer',
+				alt: 'Ricardo Zea - Sr. Product & UI/UX Designer',
 				type: 'image/png',
 			},
 		],
 	},
 	twitter: {
 		card: 'summary_large_image',
-		title: 'Ricardo Zea - Sr. Design Engineer',
+		title: 'Ricardo Zea - Sr. Product & UI/UX Designer',
 		description:
-			'Portfolio of Ricardo Zea, Sr. Design Engineer. 20+ years of experience in the industry. He will NOT design your PowerPoint template 😂.',
+			'Portfolio of Ricardo Zea, Sr. Product & UI/UX Designer. 20+ years of experience in the industry. He will NOT design your PowerPoint template 😂.',
 		images: ['/og.png'],
 	},
 };
