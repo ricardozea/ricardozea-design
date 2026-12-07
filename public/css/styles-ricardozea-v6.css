@@ -1660,6 +1660,42 @@ p.text-description:first-of-type {
 	font-weight: 600;
 }
 
+.hero-title-gradient {
+	padding-bottom: 5px;
+	background: linear-gradient(
+		-35deg,
+		var(--text-persistent-primary-brand),
+		var(--text-accent-blue-persistent),
+		var(--text-persistent-primary-brand)
+	);
+	background-size: 200% auto;
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	font-weight: 600;
+}
+
+html.reveal-init .reveal.is-revealed.hero-title-gradient {
+	animation:
+		0.65s ease-out forwards reveal-fade,
+		gradientConveyor 7s linear infinite;
+}
+
+@keyframes gradientConveyor {
+	0% {
+		background-position: 0% center;
+	}
+	100% {
+		background-position: -200% center;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hero-title-gradient {
+		animation: none;
+	}
+}
+
 .hero-description {
 	margin-bottom: 3rem;
 	color: var(--text-persistent-light);
