@@ -125,12 +125,14 @@ export default function Home() {
 						{/* Hero Title */}
 						<h1 className="heading-hero hero-title" aria-label="Sr. Web & UI/UX Designer">
 							<span className="inline-block reveal reveal-slide" data-reveal-delay="0" data-reveal-stagger="0.08" data-reveal-index="0">Sr.</span>
-							<span className="hero-title-info hero-title-gradient inline-block text-nowrap reveal reveal-slide" data-reveal-delay="0.1" data-reveal-stagger="0.08" data-reveal-index="4">Design Engineer</span>
+
+							{/* Design Engineer */}
+							{/*<span className="hero-title-info hero-title-gradient inline-block text-nowrap reveal reveal-slide" data-reveal-delay="0.1" data-reveal-stagger="0.08" data-reveal-index="4">Design Engineer</span>*/}
 
 							{/* Web UI/UX Designer */}
-							{/*<span className="hero-title-brand inline-block reveal reveal-slide" data-reveal-delay="0.1" data-reveal-stagger="0.08" data-reveal-index="1">Web</span>
+							<span className="hero-title-brand hero-title-gradient-red nline-block reveal reveal-slide" data-reveal-delay="0.1" data-reveal-stagger="0.08" data-reveal-index="1">Product</span>
 							<span className="inline-block reveal reveal-slide" data-reveal-delay="0.2" data-reveal-stagger="0.08" data-reveal-index="2">&</span>
-							<span className="hero-title-info inline-block text-nowrap reveal reveal-slide" data-reveal-delay="0.3" data-reveal-stagger="0.08" data-reveal-index="3">UI/UX Designer</span>*/}
+							<span className="hero-title-info hero-title-gradient-blue inline-block text-nowrap reveal reveal-slide" data-reveal-delay="0.3" data-reveal-stagger="0.08" data-reveal-index="3">UI/UX Designer</span>
 						</h1>
 
 						{/* Hero Description */}

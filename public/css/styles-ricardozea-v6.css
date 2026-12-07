@@ -1660,13 +1660,13 @@ p.text-description:first-of-type {
 	font-weight: 600;
 }
 
-.hero-title-gradient {
+.hero-title-gradient-red {
 	padding-bottom: 5px;
 	background: linear-gradient(
 		-35deg,
+		var(--text-accent-red-hover-persistent),
 		var(--text-persistent-primary-brand),
-		var(--text-accent-blue-persistent),
-		var(--text-persistent-primary-brand)
+		var(--text-accent-red-hover-persistent)
 	);
 	background-size: 200% auto;
 	-webkit-background-clip: text;
@@ -1675,7 +1675,23 @@ p.text-description:first-of-type {
 	font-weight: 600;
 }
 
-html.reveal-init .reveal.is-revealed.hero-title-gradient {
+.hero-title-gradient-blue {
+	padding-bottom: 5px;
+	background: linear-gradient(
+		-35deg,
+		var(--text-persistent-secondary-brand),
+		var(--text-accent-blue-persistent),
+		var(--text-persistent-secondary-brand)
+	);
+	background-size: 200% auto;
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	font-weight: 600;
+}
+
+html.reveal-init .reveal.is-revealed.hero-title-gradient-red,
+html.reveal-init .reveal.is-revealed.hero-title-gradient-blue {
 	animation:
 		0.65s ease-out forwards reveal-fade,
 		gradientConveyor 7s linear infinite;
@@ -1691,7 +1707,8 @@ html.reveal-init .reveal.is-revealed.hero-title-gradient {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.hero-title-gradient {
+	.hero-title-gradient-red,
+	.hero-title-gradient-blue {
 		animation: none;
 	}
 }
