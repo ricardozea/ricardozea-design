@@ -572,12 +572,12 @@ export default function Home() {
 					<div className="cards-grid-container">
 
 						<div className="data-card red reveal reveal-slide" data-reveal-delay="0.1">
-							<h3>{new Date().getFullYear() - 2000}+</h3>
+							<h3>{new Date().getFullYear() - 2011}+</h3>
 							<p>Years of Experience</p>
 						</div>
 
 						<div className="data-card blue reveal reveal-slide" data-reveal-delay="0.2">
-							<h3>{new Date().getFullYear() - 2009}+</h3>
+							<h3>{new Date().getFullYear() - 2016}+</h3>
 							<p>Years Teaching/Mentoring</p>
 						</div>
 
@@ -587,7 +587,7 @@ export default function Home() {
 						</div>
 
 						<div className="data-card blue reveal reveal-slide" data-reveal-delay="0.1">
-							<h3>300+</h3>
+							<h3>200+</h3>
 							<p>Technical Design Interviews</p>
 						</div>
 
@@ -953,7 +953,7 @@ export default function Home() {
 
 							<div className="about-bio">
 								<p className="reveal reveal-slide">Hey there!</p>
-								<p className="reveal reveal-slide">I’m Ricardo. I’m a Sr. Web & UI/UX Designer. I’ve been in the design industry for more than 20 years.</p>
+								<p className="reveal reveal-slide">I’m Ricardo. I’m a Sr. Web & UI/UX Designer. I’ve been in the design industry for 15+ years.</p>
 								<div className="stage-container stage-card stage-card-red reveal reveal-slide">
 									<div className="stage-card-header">
 										<div className="stage-version">Stage 1 // Origins</div>
