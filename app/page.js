@@ -13,7 +13,7 @@ import heroBg from "../public/images/background-image-real.webp";
 const Footer = dynamic(() => import("../components/Footer"), { ssr: false });
 const SocialIcons = dynamic(() => import('../components/SocialIcons'), { ssr: false });
 const ContactForm = dynamic(() => import('../components/ContactForm'), { ssr: false });
-const LogoTicker = dynamic(() => import('../components/LogoTicker'), { ssr: false });
+// const LogoTicker = dynamic(() => import('../components/LogoTicker'), { ssr: false });
 
 const MotionBurst = dynamic(
 	() => import("../components/MotionBurst").then((mod) => mod.MotionBurst || mod.default),
@@ -136,15 +136,24 @@ export default function Home() {
 						</h1>
 
 						{/* Hero Description */}
-						<p
-							className="text-description hero-description reveal reveal-slide"
+						<div
+							className="hero-description-group flex flex-wrap items-baseline reveal reveal-slide"
 							data-reveal-delay="0.4"
 							data-reveal-stagger="0.12"
 							data-reveal-index="4"
 						>
-							<span className="strikethrough">Crafting digital experiences</span>
-							… Well, I've been doing this for a 💩-load of time <span className="text-nowrap">¯\(ツ)/¯</span>
-						</p>
+							<p className="text-description hero-description">
+								<span className="strikethrough">Crafting digital experiences</span>…{"\u00A0"}
+							</p>
+							<div className="flex flex-col">
+								<p className="text-description hero-description !mb-1">
+									Well, I've been doing this for a little while 😊
+								</p>
+								<p className="text-body hero-subdescription text-persistent-light">
+									Turning complex, data-heavy products into clear, accessible interfaces.
+								</p>
+							</div>
+						</div>
 					</div>
 
 					{/* CTA Button */}
@@ -178,7 +187,7 @@ export default function Home() {
 					<h2 className="heading-section section-title-dark"><span className="reveal reveal-slide" data-reveal-delay="0.1">What</span> <span className="text-brand-secondary reveal reveal-slide" data-reveal-delay="0.2">You</span> <span className="text-brand-primary text-nowrap reveal reveal-slide" data-reveal-delay="0.3">Came Here</span> <span className="reveal reveal-slide" data-reveal-delay="0.4">For</span></h2>
 					<div className="max-w-[60rem] mx-auto">
 						<p className="text-description reveal reveal-slide">Ok, I’ll <abbr title="Keep It Simple, Stupid" className="no-underline md:underline decoration-2 underline-offset-5 cursor-default">K.I.S.S.</abbr>
-						<MotionBurst
+							<MotionBurst
 								data-motion-burst="true"
 								animationOptions={{
 									count: 20,
@@ -210,26 +219,26 @@ export default function Home() {
 						<p className="reveal reveal-slide">You will see things about:</p>
 					</div>
 
-						<ol className="max-w-[40rem] !m-auto columns-2 gap-[2rem] reveal reveal-slide">
-							<li>Web Design (doh!)</li>
-							<li>UI/UX Design (really! lol)</li>
-							<li>Figma Designs</li>
-							<li>Figma Variables</li>
-							<li>Figma Prototypes</li>
-							<li>Figma Components</li>
-							<li>Accessibility Expertise</li>
-							<li>Design System</li>
-							<li>SI (formerly known as AI, lol)</li>
-							<li>Typography Expertise</li>
-							<li>Responsive Typography</li>
-							<li>Color Systems</li>
-							<li>Branding</li>
-							<li>Information Architecture</li>
-							<li>HTML & CSS (Frontend)</li>
-							<li>CodePen (HTML + CSS) demos</li>
-							<li>Before & After Designs</li>
-							<li>Unapologetic tone 😉</li>
-						</ol>
+					<ol className="max-w-[40rem] !m-auto columns-2 gap-[2rem] reveal reveal-slide">
+						<li>Web Design (doh!)</li>
+						<li>UI/UX Design (really! lol)</li>
+						<li>Figma Designs</li>
+						<li>Figma Variables</li>
+						<li>Figma Prototypes</li>
+						<li>Figma Components</li>
+						<li>Accessibility Expertise</li>
+						<li>Design System</li>
+						<li>SI (formerly known as AI, lol)</li>
+						<li>Typography Expertise</li>
+						<li>Responsive Typography</li>
+						<li>Color Systems</li>
+						<li>Branding</li>
+						<li>Information Architecture</li>
+						<li>HTML & CSS (Frontend)</li>
+						<li>CodePen (HTML + CSS) demos</li>
+						<li>Before & After Designs</li>
+						<li>Unapologetic tone 😉</li>
+					</ol>
 
 					<div className="max-w-[60rem] mx-auto">
 						<p className="reveal reveal-slide">I know there is still a lot to learn, but there is also a lot to share. That’s what this portfolio is for.</p>
@@ -338,12 +347,13 @@ export default function Home() {
 						</article>
 					</div>
 
-					{/* Logos Section */}
+					{/* Logos Section (temporarily hidden until new logos are ready)
 					<section className="logos-of-companies-ive-never-worked-for-lol">
 						<p className="reveal reveal-slide text-center" data-reveal-delay="0.1">Everybody has a friggin’ logo ticker showing off the companies they’ve workded for 🙄. Here’s mine…</p>
 						<LogoTicker />
 						<p className="reveal reveal-slide text-center text-xs text-gray-400" data-reveal-delay="0.3">The difference is that this ticker shows the logos of companies I HAVE NOT worked for, lol 😂.</p>
 					</section>
+					*/}
 				</div>
 			</section>
 
@@ -386,8 +396,8 @@ export default function Home() {
 								</div>
 								<h3>Web & Product Design</h3>
 							</div>
-							<p>More than 20 years of experience in the industry. I don’t play politics with managers or sugarcoat the truth for CEOs. I take your complex mess and turn it into a high-performance tool that hits every standard.</p>
-							<p>You hire me for the results, not for my "yes". BTW, I will never call you "boss" or design your PowerPoint presentation 🫵🏽, lol.</p>
+							<p>15+ years of experience turning complex, data-heavy products into clear, accessible tools.</p>
+							<p>I take any complex mess, or start with a blank canvas, and turn it into a high-performance tool that hits every design and accessibility standard.</p>
 							<ul className="skill-tag-container">
 								<li>Figma</li>
 								<li>HTML + CSS</li>
@@ -415,10 +425,8 @@ export default function Home() {
 								</div>
 								<h3>Figma Expertise</h3>
 							</div>
-							<p>I’ve been using Figma since it was launched back in September 2016. Figma was a game-changer due to its OS-agnostic nature.</p>
-							<p>This was a blessing for me since I no longer had to deal with Mac-lovers and their dumbfounded belief that Macs were better than PCs, haha 🤣.</p>
-							<p>They ARE NOT.</p>
-							<p>In fact, 🪟 &gt; 🍏… 😂</p>
+							<p>I've been using Figma since it launched in September 2016.</p>
+							<p>The biggest win for me has always been that it runs anywhere - no matter what OS the team is on, design and dev can stay in the same file, speak the same language, and actually get work shipped.</p>
 						</div>
 
 						{/* Skill Card */}
@@ -931,11 +939,11 @@ export default function Home() {
 
 								<span className="reveal reveal-slide" data-reveal-delay="0.2">
 									<span className="glow-button-wrap">
-									<a href="#contact" className="cta-button button-secondary flex items-center gap-2 glow-button">
-										Get In Touch
-										<Envelope size={20} weight="regular" />
-									</a>
-								</span>
+										<a href="#contact" className="cta-button button-secondary flex items-center gap-2 glow-button">
+											Get In Touch
+											<Envelope size={20} weight="regular" />
+										</a>
+									</span>
 								</span>
 							</div>
 						</div>
@@ -1230,7 +1238,7 @@ export default function Home() {
 
 							{/* Social Icons */}
 							<p className="!m-0 reveal reveal-slide">Find me on:</p>
-							<SocialIcons className="reveal reveal-slide"/>
+							<SocialIcons className="reveal reveal-slide" />
 						</div>
 
 						{/* Right Column - Contact Form */}
