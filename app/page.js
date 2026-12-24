@@ -992,8 +992,6 @@ export default function Home() {
 								<h4 className="reveal reveal-slide text-brand-tertiary">Color-Ramp.com</h4>
 								<p className="reveal reveal-slide">Accessibility is a subject I care a lot about. So I designed and built <ExternalLink href="https://color-ramp.com">Color-Ramp.com</ExternalLink> so designers can create 100% accessible color ramps in less than 5 seconds, no BS. Not even Claude can do it this fast! 😎.</p>
 								<p className="reveal reveal-slide">I also designed and coded the <ExternalLink href="https://www.figma.com/community/plugin/1523173886699098356/color-ramp">Figma plugin</ExternalLink> for Color-Ramp.</p>
-								<h4 className="reveal reveal-slide text-brand-tertiary">AspireMap.ai</h4>
-								<p className="reveal reveal-slide">I also co-created <ExternalLink href="https://aspiremap.ai">AspireMap.ai</ExternalLink>, a B2C platform that helps students and career-changers find career paths aligned with their values, personality, aptitudes, and skills.</p>
 							</div>
 						</div>
 					</div>
