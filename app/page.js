@@ -197,7 +197,7 @@ export default function Home() {
 						<div className="shipped-card-body">
 							<div className="shipped-card-copy">
 								<p>I designed and coded Color-Ramp.com - a live tool that generates 100% WCAG 2.2 accessible color ramps in under 5 seconds.</p>
-								<a href="#color-ramp" className="shipped-card-link" onClick={handleColorRampScroll}>See the project details below</a>
+								{/*	<a href="#color-ramp" className="shipped-card-link" onClick={handleColorRampScroll}>See the project details below */}
 							</div>
 							<div className="shipped-card-action">
 								<a
