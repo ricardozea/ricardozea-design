@@ -1,4 +1,5 @@
 import './globals.css'; // Import Tailwind CSS
+import Script from "next/script";
 import { Roboto_Flex } from "next/font/google";
 import { Alan_Sans } from "next/font/google";
 import { ThemeProvider, ThemeStylesheet, ThemeToggle } from "../components/ThemeSwitcher";
@@ -153,6 +154,18 @@ export default function RootLayout({ children }) {
 					<RevealController />
 					<Analytics />
 					<SpeedInsights />
+					<Script
+						src="https://www.googletagmanager.com/gtag/js?id=G-4L4E6WN5QJ"
+						strategy="afterInteractive"
+					/>
+					<Script id="google-analytics" strategy="afterInteractive">
+						{`
+							window.dataLayer = window.dataLayer || [];
+							function gtag(){dataLayer.push(arguments);}
+							gtag('js', new Date());
+							gtag('config', 'G-4L4E6WN5QJ');
+						`}
+					</Script>
 					<BackToTop />
 				</body>
 			</html>

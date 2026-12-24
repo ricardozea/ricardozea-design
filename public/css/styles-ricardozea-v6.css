@@ -1593,20 +1593,18 @@ p.text-description:first-of-type {
 						inset: 0;
 						background: var(--bg-transparent-12);
 						border: 1px solid var(--border-transparent-25);
-						clip-path: polygon(
-							var(--nav-corner-inset) 0,
-							calc(100% - var(--nav-corner-inset)) 0,
-							calc(100% - var(--nav-corner-inset)) var(--nav-corner-inset),
-							100% var(--nav-corner-inset),
-							100% calc(100% - var(--nav-corner-inset)),
-							calc(100% - var(--nav-corner-inset)) calc(100% - var(--nav-corner-inset)),
-							calc(100% - var(--nav-corner-inset)) 100%,
-							var(--nav-corner-inset) 100%,
-							var(--nav-corner-inset) calc(100% - var(--nav-corner-inset)),
-							0 calc(100% - var(--nav-corner-inset)),
-							0 var(--nav-corner-inset),
-							var(--nav-corner-inset) var(--nav-corner-inset)
-						);
+						clip-path: polygon(var(--nav-corner-inset) 0,
+								calc(100% - var(--nav-corner-inset)) 0,
+								calc(100% - var(--nav-corner-inset)) var(--nav-corner-inset),
+								100% var(--nav-corner-inset),
+								100% calc(100% - var(--nav-corner-inset)),
+								calc(100% - var(--nav-corner-inset)) calc(100% - var(--nav-corner-inset)),
+								calc(100% - var(--nav-corner-inset)) 100%,
+								var(--nav-corner-inset) 100%,
+								var(--nav-corner-inset) calc(100% - var(--nav-corner-inset)),
+								0 calc(100% - var(--nav-corner-inset)),
+								0 var(--nav-corner-inset),
+								var(--nav-corner-inset) var(--nav-corner-inset));
 						pointer-events: none;
 					}
 				}
@@ -1622,6 +1620,7 @@ p.text-description:first-of-type {
 				}
 
 				@media (prefers-reduced-motion: reduce) {
+
 					.nav-indicator-box,
 					&.is-visible .nav-indicator-box {
 						width: 100%;
@@ -2824,6 +2823,121 @@ html.light .stage-card-header {
 	--stage-accent: var(--text-accent-green);
 	box-shadow: 0 18px 30px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.2), 0 0 40px rgba(72, 255, 163, 0.1);
 	color: var(--text-legible-green);
+}
+
+/* ============================================
+   Hero "Shipped Project" callout
+   Hero stays dark in both themes, so only persistent tokens are used here.
+   ============================================ */
+.shipped-card {
+	--shipped-accent: var(--bg-accent-green-persistent);
+	position: relative;
+	overflow: hidden;
+	width: 100%;
+	max-width: 54rem;
+	margin-top: var(--space-xl);
+	padding: 1.25rem 1.25rem 1.35rem 1.25rem;
+	border-radius: var(--corner-m);
+	border: 1px solid var(--border-light-12);
+	border-left: 3px solid var(--shipped-accent);
+	background: var(--bg-persistent-dark);
+	color: var(--text-persistent-light);
+	box-shadow: 0 18px 30px rgba(0, 0, 0, 0.35);
+}
+
+.shipped-card-header {
+	padding-bottom: 0.9rem;
+	margin-bottom: 0.9rem;
+	border-bottom: 1px solid var(--border-light-12);
+}
+
+.shipped-card-label {
+	position: relative;
+	display: block;
+	padding-left: 1.25rem;
+	font-family: monospace;
+	font-size: var(--code-s);
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--text-accent-green-persistent);
+}
+
+.shipped-card-label::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--shipped-accent);
+	box-shadow:
+		0 0 0 3px color-mix(in srgb, var(--shipped-accent) 25%, transparent),
+		0 0 22px color-mix(in srgb, var(--shipped-accent) 45%, transparent);
+}
+
+.shipped-card-body {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--space-m);
+	align-items: center;
+	font-size: var(--body-s);
+	font-weight: 400;
+}
+
+.shipped-card-copy p {
+	margin: 0;
+	font-size: var(--body-s);
+	font-weight: 400;
+	color: var(--text-persistent-light);
+}
+
+.shipped-card-link {
+	display: inline-block;
+	margin-top: var(--space-xs);
+	font-size: var(--body-s);
+	font-weight: 400;
+	color: var(--text-persistent-light);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	transition: color 0.3s ease;
+}
+
+.shipped-card-link:is(:hover, :focus-visible) {
+	color: var(--text-accent-green-persistent);
+}
+
+.shipped-card-link:focus-visible {
+	outline: 2px solid var(--text-accent-green-persistent);
+	outline-offset: 3px;
+	border-radius: var(--corner-xs);
+}
+
+.shipped-card-action .cta-button {
+	max-width: 100%;
+	gap: 0.375rem;
+	padding: 0.444rem 0.667rem;
+	font-size: var(--body-xs);
+	font-weight: 400;
+}
+
+#color-ramp {
+	scroll-margin-top: 6rem;
+}
+
+@media (min-width: 768px) {
+	.shipped-card-body {
+		grid-template-columns: 1fr auto;
+		gap: var(--space-l);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.shipped-card-link {
+		transition: none;
+	}
 }
 
 .about-projects p {

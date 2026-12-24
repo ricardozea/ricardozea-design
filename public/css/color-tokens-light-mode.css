@@ -17,6 +17,7 @@
     --bg-accent-blue-subtle-active: var(--light-blue-900);
     --bg-accent-blue-subtlest: var(--light-blue-100);
     --bg-accent-green: var(--light-green-400);
+    --bg-accent-green-persistent: var(--dark-green-600);
     --bg-accent-green-subtle: var(--light-green-600);
     --bg-accent-green-subtlest: var(--light-green-100);
     --bg-accent-red: var(--light-red-400);
@@ -119,6 +120,7 @@
     --text-legible-blue: var(--light-blue-900);
     --text-legible-yellow: var(--light-yellow-900);
     --text-accent-green: var(--light-green-700);
+    --text-accent-green-persistent: var(--dark-green-600);
     --text-accent-green-subtle: var(--light-green-600);
     --text-accent-yellow: var(--light-yellow-400);
     --text-accent-yellow-persistent: var(--dark-yellow-400);

@@ -42,6 +42,7 @@ import {
 	MouseMiddleClick,
 	Pen,
 	DownloadSimple,
+	ArrowUpRight,
 	Envelope,
 	CursorClickIcon,
 	FigmaLogoIcon,
@@ -57,6 +58,15 @@ import {
 export default function Home() {
 	const [aboutVisible, setAboutVisible] = useState(false);
 	const aboutRef = useRef(null);
+
+	const handleColorRampScroll = (e) => {
+		e.preventDefault();
+		const el = document.getElementById('color-ramp');
+		if (!el) return;
+		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+		window.history.pushState(null, '', '/#color-ramp');
+	};
 
 	useEffect(() => {
 		const hash = window.location.hash;
@@ -178,6 +188,32 @@ export default function Home() {
 							</a>
 						</span>
 					</div>
+
+					{/* Shipped Project callout */}
+					<aside className="shipped-card reveal reveal-slide" data-reveal-delay="0.6" aria-labelledby="shipped-project-label">
+						<div className="shipped-card-header">
+							<span id="shipped-project-label" className="shipped-card-label">Shipped Project // Live Tool</span>
+						</div>
+						<div className="shipped-card-body">
+							<div className="shipped-card-copy">
+								<p>I designed and coded Color-Ramp.com - a live tool that generates 100% WCAG 2.2 accessible color ramps in under 5 seconds.</p>
+								<a href="#color-ramp" className="shipped-card-link" onClick={handleColorRampScroll}>See the project details below</a>
+							</div>
+							<div className="shipped-card-action">
+								<a
+									href="https://color-ramp.com/"
+									target="_blank"
+									rel="noopener noreferrer"
+									title="Tool opens a new tab"
+									aria-label="Try Color-Ramp.com, opens in a new tab"
+									className="cta-button button-secondary glow-button"
+								>
+									Try Color-Ramp.com
+									<ArrowUpRight size={14} weight="regular" aria-hidden="true" />
+								</a>
+							</div>
+						</div>
+					</aside>
 				</div>
 			</header>
 
@@ -989,7 +1025,7 @@ export default function Home() {
 								<p className="reveal reveal-slide">I became very good at understanding the conditions, limitations, and powers of the web and print. In web design specifically, I got really good at HTML and CSS, including Sass. To the point that some people have thought, and still think, I’m a developer, lol. But I’m not. I am first and foremost, a Designer.</p>
 								<p className="reveal reveal-slide">Devs enjoy working with me because I give them designs and builds that actually make friggin' sense, hehe.</p>
 								<h3 className="reveal reveal-slide text-brand-secondary">Other noticeable projects</h3>
-								<h4 className="reveal reveal-slide text-brand-tertiary">Color-Ramp.com</h4>
+								<h4 id="color-ramp" className="reveal reveal-slide text-brand-tertiary">Color-Ramp.com</h4>
 								<p className="reveal reveal-slide">Accessibility is a subject I care a lot about. So I designed and built <ExternalLink href="https://color-ramp.com">Color-Ramp.com</ExternalLink> so designers can create 100% accessible color ramps in less than 5 seconds, no BS. Not even Claude can do it this fast! 😎.</p>
 								<p className="reveal reveal-slide">I also designed and coded the <ExternalLink href="https://www.figma.com/community/plugin/1523173886699098356/color-ramp">Figma plugin</ExternalLink> for Color-Ramp.</p>
 							</div>
