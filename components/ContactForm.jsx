@@ -193,8 +193,7 @@ export default function ContactForm() {
 						<div className="info-secure-container flex items-start gap-1 my-2">
 							<Info size={24} weight="light" />
 							<p className="!m-0">
-								Your information is secure. I don't store any personal data
-								other than the message I receive from filling out this form.
+								Your information is secure. I don't store any personal data other than the message I receive.
 							</p>
 						</div>
 					</div>
