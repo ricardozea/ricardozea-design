@@ -15,9 +15,18 @@ export default function Navigation() {
 
 	const navLinksContainerRef = useRef(null);
 	const activeNavLinkRef = useRef(null);
+	const selectedNavLinkRef = useRef(null);
+	const indicatorResetTimeoutRef = useRef(null);
+	const indicatorHideTimeoutRef = useRef(null);
+	const indicatorReturnTimeoutRef = useRef(null);
+	const indicatorMotionRafRef = useRef({ outer: null, inner: null });
+	const currentIndicatorXRef = useRef(0);
+	const isIndicatorVisibleRef = useRef(false);
+	const isHoveringNavItemRef = useRef(false);
 	const navItemMetricsRef = useRef(new Map());
-	const [navIndicator, setNavIndicator] = useState({ x: 0, w: 0, visible: false });
+	const [navIndicator, setNavIndicator] = useState({ x: 0, w: 0, windup: 0, visible: false });
 	const [allowIndicatorMotion, setAllowIndicatorMotion] = useState(false);
+	const [isIndicatorReturning, setIsIndicatorReturning] = useState(false);
 
 	const isAutoScrollingRef = useRef(false);
 	const scrollEndTimeoutRef = useRef(null);
@@ -40,6 +49,10 @@ export default function Navigation() {
 	];
 
 	const navItemsCount = navItems.length;
+	const NAV_INDICATOR_RESET_MS = 3000;
+	const NAV_INDICATOR_MORPH_MS = 360;
+	const NAV_INDICATOR_RETURN_WINDUP_MS = 90;
+	const NAV_INDICATOR_RETURN_TOTAL_MS = NAV_INDICATOR_RETURN_WINDUP_MS + NAV_INDICATOR_MORPH_MS;
 	const NAV_ITEM_ANIMATION_MS = 280;
 	const NAV_ITEM_CLOSE_STAGGER_MS = 20;
 	const MOBILE_MENU_INTERACTIVE_COUNT = navItemsCount + 1; // includes theme toggle
@@ -92,7 +105,75 @@ export default function Navigation() {
 
 	const getPostCloseDelay = (closeDelay) => (closeDelay > 0 ? closeDelay + 50 : 50);
 
-	useEffect(() => () => clearMenuCloseTimer(), []);
+	const clearIndicatorResetTimer = () => {
+		if (indicatorResetTimeoutRef.current) {
+			clearTimeout(indicatorResetTimeoutRef.current);
+			indicatorResetTimeoutRef.current = null;
+		}
+	};
+
+	const clearIndicatorHideTimer = () => {
+		if (indicatorHideTimeoutRef.current) {
+			clearTimeout(indicatorHideTimeoutRef.current);
+			indicatorHideTimeoutRef.current = null;
+		}
+	};
+
+	const clearIndicatorReturnTimer = () => {
+		if (indicatorReturnTimeoutRef.current) {
+			clearTimeout(indicatorReturnTimeoutRef.current);
+			indicatorReturnTimeoutRef.current = null;
+		}
+	};
+
+	const cancelIndicatorMotionRaf = () => {
+		if (indicatorMotionRafRef.current.outer !== null) {
+			window.cancelAnimationFrame(indicatorMotionRafRef.current.outer);
+			indicatorMotionRafRef.current.outer = null;
+		}
+		if (indicatorMotionRafRef.current.inner !== null) {
+			window.cancelAnimationFrame(indicatorMotionRafRef.current.inner);
+			indicatorMotionRafRef.current.inner = null;
+		}
+	};
+
+	const hideNavIndicator = ({ immediate = false } = {}) => {
+		activeNavLinkRef.current = null;
+		cancelIndicatorMotionRaf();
+		clearIndicatorReturnTimer();
+		setIsIndicatorReturning(false);
+
+		if (immediate) {
+			clearIndicatorHideTimer();
+			isIndicatorVisibleRef.current = false;
+			setAllowIndicatorMotion(false);
+			setNavIndicator((prev) => (prev.visible ? { ...prev, visible: false } : prev));
+			return;
+		}
+
+		if (!isIndicatorVisibleRef.current) {
+			return;
+		}
+
+		isIndicatorVisibleRef.current = false;
+		setNavIndicator((prev) => ({ ...prev, visible: false }));
+
+		clearIndicatorHideTimer();
+		indicatorHideTimeoutRef.current = setTimeout(() => {
+			indicatorHideTimeoutRef.current = null;
+			if (!isIndicatorVisibleRef.current) {
+				setAllowIndicatorMotion(false);
+			}
+		}, NAV_INDICATOR_MORPH_MS);
+	};
+
+	useEffect(() => () => {
+		clearMenuCloseTimer();
+		clearIndicatorResetTimer();
+		clearIndicatorHideTimer();
+		clearIndicatorReturnTimer();
+		cancelIndicatorMotionRaf();
+	}, []);
 
 	const cacheNavItemMetrics = () => {
 		const container = navLinksContainerRef.current;
@@ -116,8 +197,16 @@ export default function Navigation() {
 		navItemMetricsRef.current = nextMetrics;
 	};
 
-	const updateNavIndicator = (el, targetId) => {
+	const updateNavIndicator = (el, targetId, { returning = false } = {}) => {
 		if (!navLinksContainerRef.current || !el) return;
+		if (
+			!returning &&
+			isIndicatorVisibleRef.current &&
+			indicatorHideTimeoutRef.current === null &&
+			activeNavLinkRef.current === el
+		) {
+			return;
+		}
 		activeNavLinkRef.current = el;
 
 		const resolvedTargetId = targetId || el.getAttribute('data-target-id');
@@ -125,24 +214,107 @@ export default function Navigation() {
 			? navItemMetricsRef.current.get(resolvedTargetId)
 			: null;
 
+		let nextX;
+		let nextW;
 		if (cachedMetrics) {
-			setNavIndicator({
-				x: cachedMetrics.x,
-				w: cachedMetrics.w,
-				visible: true,
-			});
+			nextX = cachedMetrics.x;
+			nextW = cachedMetrics.w;
+		} else {
+			const containerRect = navLinksContainerRef.current.getBoundingClientRect();
+			const linkRect = el.getBoundingClientRect();
+			nextX = linkRect.left - containerRect.left;
+			nextW = linkRect.width;
+		}
+
+		let windupPx = 0;
+		clearIndicatorReturnTimer();
+		if (returning) {
+			const deltaX = nextX - currentIndicatorXRef.current;
+			if (Math.abs(deltaX) > 1) {
+				windupPx = -Math.sign(deltaX) * Math.min(11, Math.max(7, Math.abs(deltaX) * 0.08));
+			}
+			setIsIndicatorReturning(true);
+			indicatorReturnTimeoutRef.current = setTimeout(() => {
+				indicatorReturnTimeoutRef.current = null;
+				setIsIndicatorReturning(false);
+			}, NAV_INDICATOR_RETURN_TOTAL_MS);
+		} else {
+			setIsIndicatorReturning(false);
+		}
+
+		currentIndicatorXRef.current = nextX;
+		const wasVisible = isIndicatorVisibleRef.current;
+		const isMidDisappear = indicatorHideTimeoutRef.current !== null;
+		clearIndicatorHideTimer();
+		isIndicatorVisibleRef.current = true;
+
+		setNavIndicator({
+			x: nextX,
+			w: nextW,
+			windup: windupPx,
+			visible: true,
+		});
+
+		if (wasVisible || isMidDisappear) {
+			cancelIndicatorMotionRaf();
 			setAllowIndicatorMotion(true);
 			return;
 		}
 
-		const containerRect = navLinksContainerRef.current.getBoundingClientRect();
-		const linkRect = el.getBoundingClientRect();
-		setNavIndicator({
-			x: linkRect.left - containerRect.left,
-			w: linkRect.width,
-			visible: true,
+		cancelIndicatorMotionRaf();
+		indicatorMotionRafRef.current.outer = window.requestAnimationFrame(() => {
+			indicatorMotionRafRef.current.outer = null;
+			void navLinksContainerRef.current?.offsetWidth;
+			if (isIndicatorVisibleRef.current) {
+				setAllowIndicatorMotion(true);
+			}
 		});
-		setAllowIndicatorMotion(true);
+	};
+
+	const restoreSelectedNavIndicator = () => {
+		clearIndicatorResetTimer();
+		const selectedLink = selectedNavLinkRef.current;
+		if (selectedLink && document.contains(selectedLink)) {
+			updateNavIndicator(selectedLink, undefined, { returning: true });
+			return;
+		}
+
+		selectedNavLinkRef.current = null;
+		hideNavIndicator();
+	};
+
+	const scheduleIndicatorReset = () => {
+		clearIndicatorResetTimer();
+		if (activeNavLinkRef.current === selectedNavLinkRef.current) {
+			return;
+		}
+
+		indicatorResetTimeoutRef.current = setTimeout(() => {
+			indicatorResetTimeoutRef.current = null;
+			restoreSelectedNavIndicator();
+		}, NAV_INDICATOR_RESET_MS);
+	};
+
+	const handleNavItemMouseEnter = (el) => {
+		isHoveringNavItemRef.current = true;
+		clearIndicatorResetTimer();
+		updateNavIndicator(el);
+	};
+
+	const handleNavItemMouseLeave = () => {
+		isHoveringNavItemRef.current = false;
+		scheduleIndicatorReset();
+	};
+
+	const handleNavItemFocus = (el) => {
+		clearIndicatorResetTimer();
+		updateNavIndicator(el);
+	};
+
+	const handleNavItemBlur = () => {
+		if (!indicatorResetTimeoutRef.current) {
+			scheduleIndicatorReset();
+		}
 	};
 
 	useEffect(() => {
@@ -271,33 +443,54 @@ export default function Navigation() {
 		const updateIndicatorOnScroll = () => {
 			if (isAutoScrollingRef.current) return;
 			if (window.__scrollingToTop) {
-				activeNavLinkRef.current = null;
-				setNavIndicator((prev) => ({ ...prev, visible: false }));
+				clearIndicatorResetTimer();
+				selectedNavLinkRef.current = null;
+				hideNavIndicator();
 				return;
 			}
 
 			if (window.scrollY < 100) {
-				activeNavLinkRef.current = null;
-				setNavIndicator((prev) => ({ ...prev, visible: false }));
+				selectedNavLinkRef.current = null;
+				if (!isHoveringNavItemRef.current) {
+					clearIndicatorResetTimer();
+					hideNavIndicator();
+				}
 				return;
 			}
 
+			const isAtPageBottom =
+				window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 20;
 			const scrollPos = window.scrollY + 150;
 
-			for (const cached of sectionCache) {
-				if (scrollPos >= cached.top && scrollPos < cached.bottom) {
-					const navLink = navLinksContainerRef.current?.querySelector(`a[href="#${cached.targetId}"]`);
-					if (navLink && activeNavLinkRef.current !== navLink) {
-						activeNavLinkRef.current = navLink;
-						updateNavIndicator(navLink, cached.targetId);
+			let matchedSection = null;
+			if (isAtPageBottom && sectionCache.length > 0) {
+				matchedSection = sectionCache[sectionCache.length - 1];
+			} else {
+				for (const cached of sectionCache) {
+					if (scrollPos >= cached.top && scrollPos < cached.bottom) {
+						matchedSection = cached;
+						break;
 					}
-					return;
+				}
+			}
+
+			if (matchedSection) {
+				const navLink = navLinksContainerRef.current?.querySelector(`a[href="#${matchedSection.targetId}"]`);
+				if (navLink) {
+					selectedNavLinkRef.current = navLink;
+					if (!isHoveringNavItemRef.current) {
+						clearIndicatorResetTimer();
+						if (activeNavLinkRef.current !== navLink) {
+							updateNavIndicator(navLink, matchedSection.targetId);
+						}
+					}
 				}
 			}
 		};
 
 		cacheNavItemMetrics();
 		updateSectionCache();
+		updateIndicatorOnScroll();
 		window.addEventListener('scroll', updateIndicatorOnScroll, { passive: true });
 		window.addEventListener('resize', updateSectionCache, { passive: true });
 		window.addEventListener('resize', cacheNavItemMetrics, { passive: true });
@@ -310,9 +503,9 @@ export default function Navigation() {
 
 	useEffect(() => {
 		if (!isMenuOpen) return;
-		activeNavLinkRef.current = null;
-		setNavIndicator((prev) => ({ ...prev, visible: false }));
-		setAllowIndicatorMotion(false);
+		clearIndicatorResetTimer();
+		isHoveringNavItemRef.current = false;
+		hideNavIndicator({ immediate: true });
 	}, [isMenuOpen]);
 
 	useEffect(() => {
@@ -330,18 +523,48 @@ export default function Navigation() {
 
 	useEffect(() => {
 		if (!hasMountedNav) return;
+		let isCancelled = false;
 		const animationFrame = window.requestAnimationFrame(() => {
 			cacheNavItemMetrics();
 		});
 
+		if (document.fonts?.ready) {
+			document.fonts.ready.then(() => {
+				if (!isCancelled) {
+					cacheNavItemMetrics();
+				}
+			});
+		}
+
 		return () => {
+			isCancelled = true;
 			window.cancelAnimationFrame(animationFrame);
 		};
 	}, [hasMountedNav, pathname]);
 
-	const handleNavClick = (targetId) => {
+	const handleNavClick = (targetId, clickedLink) => {
+		clearIndicatorResetTimer();
+
 		if (targetId !== 'home') {
+			const resolvedLink =
+				clickedLink ||
+				navLinksContainerRef.current?.querySelector(`a[href="#${targetId}"]`) ||
+				null;
+			if (resolvedLink) {
+				selectedNavLinkRef.current = resolvedLink;
+				updateNavIndicator(resolvedLink, targetId);
+			}
+
 			isAutoScrollingRef.current = true;
+			if (scrollEndTimeoutRef.current) {
+				clearTimeout(scrollEndTimeoutRef.current);
+			}
+			scrollEndTimeoutRef.current = setTimeout(() => {
+				isAutoScrollingRef.current = false;
+				if (handleScrollRef.current) {
+					handleScrollRef.current();
+				}
+			}, 1000);
 			setShowHomeLogo(true);
 		}
 
@@ -385,12 +608,12 @@ export default function Navigation() {
 	const handleHomeClick = (e) => {
 		if (!isHomePage) return;
 		e.preventDefault();
+		clearIndicatorResetTimer();
+		selectedNavLinkRef.current = null;
 		scrollYRef.current = 0;
 		const closeDelay = closeMenu();
 		const scrollDelay = getPostCloseDelay(closeDelay);
-		activeNavLinkRef.current = null;
-		setNavIndicator({ x: 0, w: 0, visible: false });
-		setAllowIndicatorMotion(false);
+		hideNavIndicator();
 		isAutoScrollingRef.current = true;
 		window.history.pushState(null, '', '/');
 		setTimeout(() => {
@@ -435,20 +658,24 @@ export default function Navigation() {
 						className={`nav-links-container${hasMountedNav ? ' nav-mounted' : ''}`}
 						ref={navLinksContainerRef}
 						style={navLinksStyles}
+						onMouseLeave={handleNavItemMouseLeave}
 					>
 						<span
-							className={`nav-hover-indicator${allowIndicatorMotion ? ' is-motion' : ''}`}
+							className={`nav-hover-indicator${navIndicator.visible ? ' is-visible' : ''}${allowIndicatorMotion ? ' is-motion' : ''}${isIndicatorReturning ? ' is-returning' : ''}`}
 							aria-hidden="true"
 							style={{
 								'--nav-indicator-x': `${navIndicator.x}px`,
 								'--nav-indicator-w': `${navIndicator.w}px`,
-								'--nav-indicator-scale-x': 1,
-								'--nav-indicator-scale-y': 1,
-								opacity: navIndicator.visible ? 1 : 0,
-								pointerEvents: navIndicator.visible ? 'auto' : 'none',
-								display: navIndicator.visible ? 'block' : 'none',
+								'--nav-return-windup': `${navIndicator.windup}px`,
 							}}
-						/>
+						>
+							<span className="nav-indicator-box">
+								<span className="nav-indicator-corner is-tl" />
+								<span className="nav-indicator-corner is-tr" />
+								<span className="nav-indicator-corner is-bl" />
+								<span className="nav-indicator-corner is-br" />
+							</span>
+						</span>
 						{navItems.map((item, index) => (
 							<a
 								key={item.targetId}
@@ -458,11 +685,13 @@ export default function Navigation() {
 								style={{
 							'--nav-item-index': index,
 						}}
-								onMouseEnter={(e) => updateNavIndicator(e.currentTarget)}
-								onFocus={(e) => updateNavIndicator(e.currentTarget)}
+								onMouseEnter={(e) => handleNavItemMouseEnter(e.currentTarget)}
+								onMouseLeave={handleNavItemMouseLeave}
+								onFocus={(e) => handleNavItemFocus(e.currentTarget)}
+								onBlur={handleNavItemBlur}
 								onClick={(e) => {
 									e.preventDefault();
-									handleNavClick(item.targetId);
+									handleNavClick(item.targetId, e.currentTarget);
 								}}
 							>
 								{item.label}
@@ -474,8 +703,10 @@ export default function Navigation() {
 							'--nav-item-index': navItems.length,
 						}}
 						onToggle={closeMenu}
-							onMouseEnter={(e) => updateNavIndicator(e.currentTarget)}
-							onFocus={(e) => updateNavIndicator(e.currentTarget)}
+							onMouseEnter={(e) => handleNavItemMouseEnter(e.currentTarget)}
+							onMouseLeave={handleNavItemMouseLeave}
+							onFocus={(e) => handleNavItemFocus(e.currentTarget)}
+							onBlur={handleNavItemBlur}
 						/>
 					</div>
 				</div>

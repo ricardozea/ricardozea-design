@@ -1249,6 +1249,23 @@ p.text-description:first-of-type {
 	}
 }
 
+@keyframes nav-indicator-return-windup {
+	0% {
+		transform: translateX(0);
+		animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+	}
+
+	20% {
+		transform: translateX(var(--nav-return-windup, 0px));
+		animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+	}
+
+	52%,
+	100% {
+		transform: translateX(0);
+	}
+}
+
 .main-nav-container {
 	width: 100%;
 	margin: 0 auto;
@@ -1537,24 +1554,139 @@ p.text-description:first-of-type {
 			}
 
 			.nav-hover-indicator {
+				--nav-corner-size: 7px;
+				--nav-corner-offset: 3px;
+				--nav-corner-inset: calc(var(--nav-corner-size) - var(--nav-corner-offset));
+				--nav-box-min-size: calc(var(--nav-corner-inset) * 2);
 				display: block;
 				position: absolute;
 				left: 0;
 				top: 50%;
-				transform: translateX(var(--nav-indicator-x, 0px)) translateY(-50%) scale(var(--nav-indicator-scale-x, 0.03125), var(--nav-indicator-scale-y, 0.03125));
-				transform-origin: center center;
+				transform: translateX(var(--nav-indicator-x, 0px)) translateY(-50%);
 				width: var(--nav-indicator-w, 0px);
 				height: 2rem;
-				background: var(--bg-transparent-12);
-				border: 1px solid var(--border-transparent-12);
-				border-radius: var(--corner-s);
-				transition: opacity 0.2s ease;
+				background: transparent;
+				border: none;
+				border-radius: 0;
+				will-change: transform, width;
 				pointer-events: none;
 				z-index: 0;
+
+				.nav-indicator-box {
+					position: absolute;
+					top: 0;
+					left: 0;
+					width: var(--nav-box-min-size);
+					height: var(--nav-box-min-size);
+					min-width: var(--nav-box-min-size);
+					min-height: var(--nav-box-min-size);
+					opacity: 0;
+					pointer-events: none;
+					transition:
+						width 0.36s cubic-bezier(0.36, 0, 0.66, -0.45),
+						height 0.36s cubic-bezier(0.36, 0, 0.66, -0.45),
+						opacity 0.12s ease-in 0.24s;
+
+					&::before {
+						content: "";
+						position: absolute;
+						inset: 0;
+						background: var(--bg-transparent-12);
+						border: 1px solid var(--border-transparent-25);
+						clip-path: polygon(
+							var(--nav-corner-inset) 0,
+							calc(100% - var(--nav-corner-inset)) 0,
+							calc(100% - var(--nav-corner-inset)) var(--nav-corner-inset),
+							100% var(--nav-corner-inset),
+							100% calc(100% - var(--nav-corner-inset)),
+							calc(100% - var(--nav-corner-inset)) calc(100% - var(--nav-corner-inset)),
+							calc(100% - var(--nav-corner-inset)) 100%,
+							var(--nav-corner-inset) 100%,
+							var(--nav-corner-inset) calc(100% - var(--nav-corner-inset)),
+							0 calc(100% - var(--nav-corner-inset)),
+							0 var(--nav-corner-inset),
+							var(--nav-corner-inset) var(--nav-corner-inset)
+						);
+						pointer-events: none;
+					}
+				}
+
+				&.is-visible .nav-indicator-box {
+					width: 100%;
+					height: 100%;
+					opacity: 1;
+					transition:
+						width 0.36s cubic-bezier(0.34, 1.45, 0.64, 1),
+						height 0.36s cubic-bezier(0.34, 1.45, 0.64, 1),
+						opacity 0.12s ease-out;
+				}
+
+				@media (prefers-reduced-motion: reduce) {
+					.nav-indicator-box,
+					&.is-visible .nav-indicator-box {
+						width: 100%;
+						height: 100%;
+						transition: opacity 0.15s ease;
+					}
+				}
+
+				.nav-indicator-corner {
+					position: absolute;
+					width: var(--nav-corner-size);
+					height: var(--nav-corner-size);
+					background: var(--bg-transparent-12);
+					border: 1px solid var(--border-transparent-25);
+					border-radius: 0;
+					pointer-events: none;
+
+					&.is-tl {
+						top: calc(-1 * var(--nav-corner-offset));
+						left: calc(-1 * var(--nav-corner-offset));
+					}
+
+					&.is-tr {
+						top: calc(-1 * var(--nav-corner-offset));
+						right: calc(-1 * var(--nav-corner-offset));
+					}
+
+					&.is-bl {
+						bottom: calc(-1 * var(--nav-corner-offset));
+						left: calc(-1 * var(--nav-corner-offset));
+					}
+
+					&.is-br {
+						bottom: calc(-1 * var(--nav-corner-offset));
+						right: calc(-1 * var(--nav-corner-offset));
+					}
+				}
 			}
 
 			.nav-hover-indicator.is-motion {
-				transition: transform 0.25s ease, width 0.25s ease, opacity 0.2s ease;
+				transition:
+					transform 0.35s cubic-bezier(0.25, 0.85, 0.3, 1),
+					width 0.35s cubic-bezier(0.25, 0.85, 0.3, 1);
+
+				&.is-returning {
+					transition:
+						transform 0.36s cubic-bezier(0.34, 1.45, 0.64, 1) 0.09s,
+						width 0.36s cubic-bezier(0.34, 1.45, 0.64, 1) 0.09s;
+
+					.nav-indicator-box {
+						animation: nav-indicator-return-windup 0.45s both;
+					}
+				}
+
+				@media (prefers-reduced-motion: reduce) {
+					transition: transform 0.15s ease, width 0.15s ease;
+
+					&.is-returning {
+						transition: transform 0.15s ease, width 0.15s ease;
+
+						.nav-indicator-box {
+							animation: none;
+						}
+					}
+				}
 			}
 
 			> :not(.nav-hover-indicator) {
