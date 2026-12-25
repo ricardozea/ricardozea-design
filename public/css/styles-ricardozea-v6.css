@@ -1845,6 +1845,7 @@ p.text-description:first-of-type {
 	background-clip: text;
 	-webkit-text-fill-color: transparent;
 	font-weight: 600;
+	animation: gradientConveyor 7s linear infinite;
 }
 
 .hero-title-gradient-blue {
@@ -1858,6 +1859,7 @@ p.text-description:first-of-type {
 	background-clip: text;
 	-webkit-text-fill-color: transparent;
 	font-weight: 600;
+	animation: gradientConveyor 7s linear infinite;
 }
 
 html.reveal-init .reveal.is-revealed.hero-title-gradient-red,
@@ -1880,7 +1882,9 @@ html.reveal-init .reveal.is-revealed.hero-title-gradient-blue {
 @media (prefers-reduced-motion: reduce) {
 
 	.hero-title-gradient-red,
-	.hero-title-gradient-blue {
+	.hero-title-gradient-blue,
+	html.reveal-init .reveal.is-revealed.hero-title-gradient-red,
+	html.reveal-init .reveal.is-revealed.hero-title-gradient-blue {
 		animation: none;
 	}
 }
