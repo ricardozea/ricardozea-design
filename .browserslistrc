@@ -1,9 +1,13 @@
-# Modern browsers only - skip legacy polyfills
-# This eliminates 13 KB of unnecessary polyfills for Array.prototype.at, 
-# Object.fromEntries, String.trimEnd, etc.
+# Evergreen browsers only - skip legacy polyfills/transforms.
+# Every version below natively supports Array.prototype.at/flat/flatMap,
+# Object.fromEntries/hasOwn and String.prototype.trimStart/trimEnd.
+# (The previous "> 0.5%" / "last 2 versions" queries still matched older
+# Safari/Samsung/Android WebView builds, which kept Next.js shipping polyfills.)
 
-> 0.5%
-last 2 versions
-not dead
-not IE 11
-not op_mini all
+chrome >= 111
+edge >= 111
+firefox >= 111
+safari >= 16.4
+ios_saf >= 16.4
+opera >= 97
+samsung >= 22

@@ -242,6 +242,10 @@ export default function Home() {
 										<img
 											src="/images/banana-cheerer.gif"
 											alt="Cheering banana"
+											width={27}
+											height={26}
+											loading="lazy"
+											decoding="async"
 											className="w-full h-full object-contain banana-gif"
 										/>
 									</span>

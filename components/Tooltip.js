@@ -2,7 +2,10 @@
 
 import React, { useState, useRef, useEffect, useId } from "react";
 import { createPortal } from "react-dom";
-import { motion, AnimatePresence } from "motion/react";
+import { LazyMotion, m, AnimatePresence } from "motion/react";
+
+// Animation features are fetched after hydration instead of being bundled up front.
+const loadMotionFeatures = () => import("./motionFeatures").then((mod) => mod.default);
 
 export const Tooltip = React.forwardRef(({
   children,
@@ -173,24 +176,26 @@ export const Tooltip = React.forwardRef(({
 
       {typeof window !== "undefined"
         ? createPortal(
-            <AnimatePresence>
-              {isVisible && tooltipContent && (
-                <motion.span
-                  ref={tooltipRef}
-                  id={tooltipId}
-                  initial={initialState}
-                  animate={animateState}
-                  exit={exitState}
-                  transition={{ duration: 0.3, ease: "easeOut" }}
-                  className={`tooltip-content ${tooltipPositionClass} tooltip-fixed tooltip-fixed-${position}`}
-                  style={tooltipStyle}
-                >
-                  {tooltipContent}
-                  {/* Tiny arrow */}
-                  <span className="tooltip-arrow" />
-                </motion.span>
-              )}
-            </AnimatePresence>,
+            <LazyMotion features={loadMotionFeatures} strict>
+              <AnimatePresence>
+                {isVisible && tooltipContent && (
+                  <m.span
+                    ref={tooltipRef}
+                    id={tooltipId}
+                    initial={initialState}
+                    animate={animateState}
+                    exit={exitState}
+                    transition={{ duration: 0.3, ease: "easeOut" }}
+                    className={`tooltip-content ${tooltipPositionClass} tooltip-fixed tooltip-fixed-${position}`}
+                    style={tooltipStyle}
+                  >
+                    {tooltipContent}
+                    {/* Tiny arrow */}
+                    <span className="tooltip-arrow" />
+                  </m.span>
+                )}
+              </AnimatePresence>
+            </LazyMotion>,
             document.body
           )
         : null}
