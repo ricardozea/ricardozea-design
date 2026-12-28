@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import Navigation from "../components/Navigation";
 import HeroLogo from "../components/HeroLogo";
+import { AuraCardFrame } from "../components/ShaderAura";
 import { Tooltip } from "../components/Tooltip";
 import { ExternalLink } from "../components/ExternalLink";
 import heroBg from "../public/images/background-image-real.webp";
@@ -190,7 +191,24 @@ export default function Home() {
 					</div>
 
 					{/* Shipped Project callout */}
-					<aside className="shipped-card reveal reveal-slide" data-reveal-delay="0.6" aria-labelledby="shipped-project-label">
+					<AuraCardFrame
+						as="aside"
+						className="shipped-card reveal reveal-slide"
+						data-reveal-delay="0.6"
+						aria-labelledby="shipped-project-label"
+						color="var(--bg-accent-green-persistent)"
+						seed={1.3}
+						direction="cw"
+						arcLength={1.15}
+						timeOffset={0.6}
+						fallbackAngle={135}
+						speed={0.44}
+						intensity={1.0}
+						opacity={0.95}
+						spread={0.36}
+						radius={8}
+						lockedDark
+					>
 						<div className="shipped-card-header">
 							<span id="shipped-project-label" className="shipped-card-label">Shipped Project // Live Tool</span>
 						</div>
@@ -213,7 +231,7 @@ export default function Home() {
 								</a>
 							</div>
 						</div>
-					</aside>
+					</AuraCardFrame>
 				</div>
 			</header>
 
@@ -993,29 +1011,65 @@ export default function Home() {
 
 							<div className="about-bio">
 								<p className="reveal reveal-slide">Hey there!</p>
-								<p className="reveal reveal-slide">I’m Ricardo. I’m a Sr. Web & UI/UX Designer. I’ve been in the design industry for 15+ years.</p>
-								<div className="stage-container stage-card stage-card-red reveal reveal-slide">
+								<p className="reveal reveal-slide">I’m Ricardo. I’m a Sr. Product & UI/UX Designer with 15+ years of experience in the design industry.</p>
+								<AuraCardFrame
+									className="stage-container stage-card stage-card-red reveal reveal-slide"
+									seed={4.7}
+									direction="cw"
+									arcLength={0.85}
+									timeOffset={3.8}
+									fallbackAngle={115}
+									speed={0.31}
+									intensity={0.9}
+									opacity={0.88}
+									spread={0.28}
+									radius={8}
+								>
 									<div className="stage-card-header">
 										<div className="stage-version">Stage 1 // Origins</div>
 									</div>
 									<div className="stage-card-body">
-										<p>Started my career in a small ad agency in Colombia called "Firma Publicitaria" doing print design.</p>
-										<p>It was a great technical and business learning experience, but I quickly realized that designing for print friggin’ sucked, lol.</p>
+										<p>Started my career in a small ad agency in Colombia called  doing print design.</p>
+										<p>It was a great technical and business learning experience, but I quickly realized that designing for print friggin’ sucked, lol*.</p>
 									</div>
-								</div>
-								<div className="stage-container stage-card stage-card-blue reveal reveal-slide">
+								</AuraCardFrame>
+								<AuraCardFrame
+									className="stage-container stage-card stage-card-blue reveal reveal-slide"
+									seed={9.2}
+									direction="ccw"
+									arcLength={1.32}
+									timeOffset={7.4}
+									fallbackAngle={225}
+									speed={0.49}
+									intensity={0.9}
+									opacity={0.88}
+									spread={0.38}
+									radius={8}
+								>
 									<div className="stage-card-header">
 										<div className="stage-version">Stage 2 // Print</div>
 									</div>
 									<div className="stage-card-body">
-										<p>From the ad agency, I went to a printing company called "Multigráficas". It was also a great technical learning experience.</p>
+										<p>From the ad agency, I went to a printing company called <strong className='font-bold'>Multigráficas</strong>. It was also a great technical learning experience.</p>
 										<p>The printing techs showed me how the machines worked, let me add the inks to the rollers, cut the papers with that giant-💩 guillotine.</p>
 										<p>However, I quickly confirmed that designing for print really, truly sucked, haha.</p>
 									</div>
-								</div>
-								<p className="reveal reveal-slide">Regardless of how much desiging for print sucked, I was actually very good at it.</p>
+								</AuraCardFrame>
+								<p className="reveal reveal-slide">*Regardless of how much desiging for print sucked, I was actually very good at it.</p>
 								<p className="reveal reveal-slide">I became an expert in file extensions, image resolution, CMYK techniques, drum scanners, print production, special inks, types of paper and finishes, print formats of all sizes (from flyers to billboards), etc.</p>
-								<div className="stage-container stage-card stage-card-green reveal reveal-slide">
+								<AuraCardFrame
+									className="stage-container stage-card stage-card-green reveal reveal-slide"
+									seed={14.6}
+									direction="ccw"
+									arcLength={0.95}
+									timeOffset={11.9}
+									fallbackAngle={310}
+									speed={0.37}
+									intensity={0.9}
+									opacity={0.88}
+									spread={0.24}
+									radius={8}
+								>
 									<div className="stage-card-header">
 										<div className="stage-version">Stage 3 // Web</div>
 									</div>
@@ -1023,12 +1077,12 @@ export default function Home() {
 										<p>From the printing company, I went to software development company called "Netsac" as a web designer. On top of taking my first steps with HTML and CSS, I got really good at Flash and even became a teacher.</p>
 										<p>And that’s how my Web Design career got going.</p>
 									</div>
-								</div>
+								</AuraCardFrame>
 								<h3 className="reveal reveal-slide text-brand-primary">What made me different from all other designers?</h3>
 								<p className="reveal reveal-slide">My deep and solid technical knowledge. This applied to print and web design.</p>
 								<p className="reveal reveal-slide">I became very good at understanding the conditions, limitations, and powers of the web and print. In web design specifically, I got really good at HTML and CSS, including Sass. To the point that some people have thought, and still think, I’m a developer, lol. But I’m not. I am first and foremost, a Designer.</p>
 								<p className="reveal reveal-slide">Devs enjoy working with me because I give them designs and builds that actually make friggin' sense, hehe.</p>
-								<h3 className="reveal reveal-slide text-brand-secondary">Other noticeable projects</h3>
+								<h3 className="reveal reveal-slide text-brand-secondary">Personal Shipped Project</h3>
 								<h4 id="color-ramp" className="reveal reveal-slide text-brand-tertiary">Color-Ramp.com</h4>
 								<p className="reveal reveal-slide">Accessibility is a subject I care a lot about. So I designed and built <ExternalLink href="https://color-ramp.com">Color-Ramp.com</ExternalLink> so designers can create 100% accessible color ramps in less than 5 seconds, no BS. Not even Claude can do it this fast! 😎.</p>
 								<p className="reveal reveal-slide">I also designed and coded the <ExternalLink href="https://www.figma.com/community/plugin/1523173886699098356/color-ramp">Figma plugin</ExternalLink> for Color-Ramp.</p>
