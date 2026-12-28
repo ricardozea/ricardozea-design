@@ -602,7 +602,8 @@ export function ShaderAura({
 	return (
 		<Component
 			ref={containerRef}
-			className={`aura-card-frame${showFallback ? " is-aura-fallback" : " is-aura-webgl"} ${className}`.trim()}
+			className={`aura-card-frame ${className}`.trim()}
+			data-aura-state={showFallback ? "fallback" : "webgl"}
 			style={mergedStyle}
 			{...rest}
 		>

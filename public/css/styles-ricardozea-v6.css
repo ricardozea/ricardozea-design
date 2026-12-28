@@ -2853,7 +2853,7 @@ html.light .stage-card-header {
 	transition: opacity 0.25s ease;
 }
 
-.aura-card-frame.is-aura-fallback .shader-aura-canvas {
+.aura-card-frame[data-aura-state="fallback"] .shader-aura-canvas {
 	opacity: 0;
 }
 
@@ -2873,9 +2873,9 @@ html.light .stage-card-header {
 			box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aura-color, var(--stage-accent, var(--shipped-accent, var(--bg-accent-green-persistent)))) 38%, transparent);
 	}
 
-	.aura-card-frame.is-aura-fallback .shader-aura-fallback {
-		opacity: var(--aura-opacity, 0.92);
-	}
+.aura-card-frame[data-aura-state="fallback"] .shader-aura-fallback {
+	opacity: var(--aura-opacity, 0.92);
+}
 
 	.aura-card-content {
 		position: relative;
