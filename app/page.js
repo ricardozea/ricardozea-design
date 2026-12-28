@@ -842,7 +842,7 @@ export default function Home() {
 							{/* Content */}
 							<p>I am a recurring mentee and have had the pleasure of scheduling two meetings with Ricardo. He is incredibly kind, patient, and has provided me with invaluable advice on improving my portfolio and presentation skills.</p>
 							<p>Ricardo is highly knowledgeable and has a unique ability to break down complex problems into clear, actionable bullet points, making it easy to understand and implement solutions.</p>
-							<p>I highly recommend scheduling a meeting with him—it’s an opportunity you won’t want to miss!</p>
+							<p>I highly recommend scheduling a meeting with him - it’s an opportunity you won’t want to miss!</p>
 
 							{/* CTA Button */}
 							<ExternalLink href="https://adplist.org/widgets/reviews?src=ricardo-zea" className="review-link">
