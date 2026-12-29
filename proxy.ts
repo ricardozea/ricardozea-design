@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 // Whitelisted project slugs: add future projects here to allow them.
-const PROJECT_WHITELIST = new Set(["nodesource", "nestlepurina", "rula-appraisal"]);
+const PROJECT_WHITELIST = new Set(["nodesource", "nestlepurina", "clearpath-care"]);
 
 // Paths that should always bypass redirects.
 const ALWAYS_ALLOW_PREFIXES = [

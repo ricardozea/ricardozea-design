@@ -15,7 +15,7 @@ const STEPS = [
     title: "Define the problem",
     bullets: [
       "Reviewed the brief, business goals, and user friction points before opening any design tool.",
-      "Identified core barriers for therapy seekers: hidden copays, unclear network status, and cluttered provider lists.",
+      "Combined market research with design thinking to identify core barriers for therapy seekers: hidden copays, unclear network status, and cluttered provider lists.",
       "Scoped a focused two-step booking flow around upfront pricing clarity and immediate availability.",
     ],
   },
@@ -150,8 +150,7 @@ const TYPE_SCALE = [
   },
 ];
 
-export default function RulaAppraisalPage() {
-  const [isPrototypeOpen, setIsPrototypeOpen] = useState(false);
+export default function ClearPathCarePage() {
   const [showStickyBar, setShowStickyBar] = useState(false);
   const heroCtasRef = useRef(null);
 
@@ -170,66 +169,60 @@ export default function RulaAppraisalPage() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (!isPrototypeOpen) return;
-
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape") {
-        setIsPrototypeOpen(false);
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isPrototypeOpen]);
-
-  const handleOpenPrototype = (e) => {
-    e.preventDefault();
-    setIsPrototypeOpen(true);
-  };
-
   return (
-    <div className="rula-appraisal-scope min-h-screen w-full bg-[#F8F8F8] text-[#18201E] font-normal leading-[1.5] selection:bg-[#184E47] selection:text-white">
+    <div className="clearpath-scope min-h-screen w-full bg-[#F8F8F8] text-[#18201E] font-normal leading-[1.5] selection:bg-[#184E47] selection:text-white">
       {/* Scoped overrides to neutralize global portfolio link, list, and line-height styles */}
       <style>{`
-        .rula-appraisal-scope {
+        .clearpath-scope {
           line-height: 1.5;
         }
-        .rula-appraisal-scope section {
+        .clearpath-scope section {
           padding: 2.5rem;
         }
-        .rula-appraisal-scope p,
-        .rula-appraisal-scope li {
+        .clearpath-scope p,
+        .clearpath-scope li {
           line-height: 1.5;
         }
-        .rula-appraisal-scope h1,
-        .rula-appraisal-scope h2,
-        .rula-appraisal-scope h3 {
+        .clearpath-scope h1,
+        .clearpath-scope h2,
+        .clearpath-scope h3 {
           line-height: 1.2 !important;
           margin-top: 0 !important;
         }
-        .rula-appraisal-scope a {
+        .clearpath-scope a,
+        .clearpath-scope a:visited {
           text-decoration: none;
         }
-        .rula-appraisal-scope a.rula-cta-primary {
+        .clearpath-scope a.clearpath-cta-primary,
+        .clearpath-scope a.clearpath-cta-primary:visited,
+        .clearpath-scope a.clearpath-cta-primary:hover,
+        .clearpath-scope a.clearpath-cta-primary:focus-visible {
           color: #ffffff !important;
+          text-decoration: none !important;
         }
-        .rula-appraisal-scope a.rula-cta-secondary,
-        .rula-appraisal-scope a.rula-inline-link {
+        .clearpath-scope a.clearpath-cta-secondary,
+        .clearpath-scope a.clearpath-cta-secondary:visited,
+        .clearpath-scope a.clearpath-inline-link,
+        .clearpath-scope a.clearpath-inline-link:visited {
           color: #184E47 !important;
         }
-        .rula-appraisal-scope a.rula-inline-link:hover {
+        .clearpath-scope a.clearpath-cta-secondary:hover,
+        .clearpath-scope a.clearpath-cta-secondary:focus-visible {
+          color: #103833 !important;
+          text-decoration: none !important;
+        }
+        .clearpath-scope a.clearpath-inline-link:hover,
+        .clearpath-scope a.clearpath-inline-link:focus-visible {
           color: #103833 !important;
           text-decoration: underline;
           text-underline-offset: 4px;
         }
-        .rula-appraisal-scope a.rula-drawer-back {
-          color: #ffffff !important;
+        .clearpath-scope a:focus-visible {
+          outline: 2px solid #184E47;
+          outline-offset: 3px;
+          border-radius: 6px;
         }
-        .rula-appraisal-scope a.rula-drawer-make {
-          color: #81b6ae !important;
-        }
-        .rula-appraisal-scope ul {
+        .clearpath-scope ul {
           list-style: none !important;
           margin-left: 0 !important;
         }
@@ -246,13 +239,17 @@ export default function RulaAppraisalPage() {
       >
         <div className="mx-auto flex max-w-4xl items-center justify-end gap-6 px-6 py-3.5">
           <a
-            href="#prototype"
-            onClick={handleOpenPrototype}
-            className="group rula-cta-primary inline-flex items-center justify-center gap-2 rounded-full bg-[#184E47] px-8 py-2 text-sm font-semibold hover:bg-[#103833] transition-colors"
+            href="https://clearpath-care.figma.site/"
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={showStickyBar ? 0 : -1}
+            aria-label="Launch Live Prototype (opens in a new tab)"
+            className="group clearpath-cta-primary inline-flex items-center justify-center gap-2 rounded-full bg-[#184E47] px-8 py-2 text-sm font-semibold hover:bg-[#103833] transition-colors"
           >
+            <span>Launch Live Prototype</span>
             <svg
               viewBox="0 0 24 24"
-              className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5"
+              className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               fill="none"
               stroke="currentColor"
               strokeWidth="2.25"
@@ -260,13 +257,14 @@ export default function RulaAppraisalPage() {
               strokeLinejoin="round"
               aria-hidden="true"
             >
-              <polygon points="6 4 20 12 6 20 6 4" />
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
             </svg>
-            <span>Begin appraisal!</span>
           </a>
           <a
             href="#rationale"
-            className="group rula-inline-link inline-flex items-center gap-2 text-sm font-semibold transition-colors"
+            tabIndex={showStickyBar ? 0 : -1}
+            className="group clearpath-inline-link inline-flex items-center gap-2 text-sm font-semibold transition-colors"
           >
             <svg
               viewBox="0 0 24 24"
@@ -286,14 +284,14 @@ export default function RulaAppraisalPage() {
         </div>
       </nav>
 
-      {/* Full-Viewport Hero Welcome Gate */}
+      {/* Full-Viewport Hero */}
       <header className="mx-auto flex min-h-dvh max-w-4xl flex-col items-center justify-center px-6 py-16 text-center">
         <h1 className="font-serif text-4xl font-bold tracking-tight text-[#18201E] sm:text-5xl md:text-6xl leading-[1.2]">
-          Welcome to the Sr. Product Design appraisal for Ricardo Zea
+          ClearPath Care - AI-Accelerated Product Design Case Study
         </h1>
 
         <p className="mt-6 max-w-2xl text-lg font-normal text-[#333F3C] leading-[1.5]">
-          A focused design and coding case study exploring a &ldquo;Zero-Surprise&rdquo; therapist match and booking flow built for clarity, calm decision-making, and full WCAG 2.2 AA/AAA accessibility.
+          A product design and rapid code prototyping case study by Ricardo Zea - exploring a &ldquo;Zero-Surprise&rdquo; therapist match and booking flow built with design thinking, market research, WCAG 2.2 AA/AAA Light and Dark mode design systems, and AI-accelerated workflows.
         </p>
 
         <div
@@ -301,13 +299,16 @@ export default function RulaAppraisalPage() {
           className="mt-10 flex flex-col sm:flex-row items-center gap-4"
         >
           <a
-            href="#prototype"
-            onClick={handleOpenPrototype}
-            className="group rula-cta-primary inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#184E47] px-8 py-2 text-base font-semibold shadow-sm hover:bg-[#103833] transition-colors"
+            href="https://clearpath-care.figma.site/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Launch Live Prototype (opens in a new tab)"
+            className="group clearpath-cta-primary inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#184E47] px-8 py-2 text-base font-semibold shadow-sm hover:bg-[#103833] transition-colors"
           >
+            <span>Launch Live Prototype</span>
             <svg
               viewBox="0 0 24 24"
-              className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5"
+              className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               fill="none"
               stroke="currentColor"
               strokeWidth="2.25"
@@ -315,14 +316,14 @@ export default function RulaAppraisalPage() {
               strokeLinejoin="round"
               aria-hidden="true"
             >
-              <polygon points="6 4 20 12 6 20 6 4" />
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
             </svg>
-            <span>Begin appraisal!</span>
           </a>
 
           <a
             href="#rationale"
-            className="group rula-cta-secondary inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full px-0 py-2 text-base font-semibold transition-colors"
+            className="group clearpath-cta-secondary inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full px-0 py-2 text-base font-semibold transition-colors"
           >
             <svg
               viewBox="0 0 24 24"
@@ -351,7 +352,7 @@ export default function RulaAppraisalPage() {
           </h2>
 
           <p className="mt-4 text-base font-normal text-[#333F3C] leading-[1.5]">
-            This entire product was designed and built from a concise four-bullet brief with minimal direction - demonstrating autonomous ownership, clear decision-making, and end-to-end execution without hand-holding:
+            ClearPath Care was designed and built from a concise four-bullet brief with minimal instructions - demonstrating how design thinking, market research, and AI-accelerated workflows turn open-ended requirements into a shipped, interactive product:
           </p>
 
           <ul className="mt-5 space-y-2.5 rounded-xl border border-[#E3E3D4] bg-[#F8F8F8] py-5 pr-5 !pl-[1.5rem] text-base font-normal text-[#18201E] leading-[1.5]">
@@ -364,7 +365,7 @@ export default function RulaAppraisalPage() {
           </ul>
 
           <p className="mt-6 text-base font-normal text-[#333F3C] leading-[1.5]">
-            To turn those requirements into a working product, I followed the exact four-step framework discussed during our interview:
+            To turn minimal instructions into action, I followed a structured four-step process combining product discovery, rapid code prototyping, and accessible design systems:
           </p>
 
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
@@ -447,7 +448,7 @@ export default function RulaAppraisalPage() {
                       href="https://color-ramp.com/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rula-inline-link font-semibold"
+                      className="clearpath-inline-link font-semibold"
                     >
                       Color-Ramp.com
                     </a>{" "}
@@ -480,7 +481,7 @@ export default function RulaAppraisalPage() {
                       href="https://color-ramp.com/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rula-inline-link font-semibold"
+                      className="clearpath-inline-link font-semibold"
                     >
                       Color-Ramp.com
                     </a>{" "}
@@ -510,7 +511,7 @@ export default function RulaAppraisalPage() {
                 href="https://color-ramp.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rula-inline-link font-semibold"
+                className="clearpath-inline-link font-semibold"
               >
                 Color-Ramp.com
               </a>
@@ -581,35 +582,36 @@ export default function RulaAppraisalPage() {
           </div>
         </section>
 
-        {/* Section 5: Look Under the Hood (Figma Make Source & Prompts) */}
+        {/* Section 5: Interactive Live Prototype */}
         <section className="rounded-2xl border border-[#184E47]/25 bg-[#E6F4EE]/60 p-8 sm:p-10">
           <h2 className="font-serif text-2xl font-bold text-[#18201E] leading-[1.2]">
-            Look Under the Hood (Prompts &amp; Code)
+            Explore the Interactive Prototype
           </h2>
 
           <ul className="mt-4 space-y-2.5 text-base font-normal text-[#333F3C] leading-[1.5]">
             <li className="flex items-start gap-2.5">
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#184E47]" />
               <span>
-                Open the source project in Figma Make using the link below to inspect the exact prompt architecture, design tokens, and component code behind the build.
+                Test the live ClearPath Care prototype directly in your browser - built through rapid code prototyping with real React state, responsive layouts, and WCAG 2.2 AA/AAA Light and Dark mode tokens.
               </span>
             </li>
             <li className="flex items-start gap-2.5">
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#184E47]" />
               <span>
-                Click <strong>Make a copy</strong> in the top bar: a duplicate of the project will appear in your Figma drafts where you can open it and explore all prompts and project files directly.
+                Try switching themes, filtering therapist matches, selecting upcoming time slots, and stepping through the Zero-Surprise Cost Breakdown flow.
               </span>
             </li>
           </ul>
 
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <a
-              href="https://www.figma.com/make/NNNd7daHfl6wLTiWbjaK3j/Rula---Product-Designer-Appraisal-Task?code-node-id=0-6&p=f&t=rG3fNKlEJHMLzByS-0&fullscreen=1"
+              href="https://clearpath-care.figma.site/"
               target="_blank"
               rel="noopener noreferrer"
-              className="group rula-cta-primary inline-flex items-center justify-center gap-2 rounded-full bg-[#184E47] px-8 py-3 text-sm font-semibold hover:bg-[#103833] transition-colors"
+              aria-label="Launch Live Prototype (opens in a new tab)"
+              className="group clearpath-cta-primary inline-flex items-center justify-center gap-2 rounded-full bg-[#184E47] px-8 py-3 text-sm font-semibold hover:bg-[#103833] transition-colors"
             >
-              <span>Open Source Project in Figma Make</span>
+              <span>Launch Live Prototype</span>
               <svg
                 viewBox="0 0 24 24"
                 className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -624,41 +626,21 @@ export default function RulaAppraisalPage() {
                 <polyline points="7 7 17 7 17 17" />
               </svg>
             </a>
-
-            <a
-              href="#prototype"
-              onClick={handleOpenPrototype}
-              className="group rula-cta-secondary inline-flex items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold transition-colors"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.25"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <polygon points="6 4 20 12 6 20 6 4" />
-              </svg>
-              <span>Begin appraisal!</span>
-            </a>
           </div>
         </section>
 
-        {/* Section 6: Tools Used */}
+        {/* Section 6: Tools & AI-Accelerated Workflow */}
         <section className="space-y-6">
           <div>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#18201E] leading-[1.2]">
-              Tools Used
+              Tools &amp; AI-Accelerated Workflow
             </h2>
             <p className="mt-2 text-base font-normal text-[#333F3C] leading-[1.5]">
-              How each tool contributed to planning, prototyping, and shipping this appraisal:
+              How each tool contributed to market research, design thinking, rapid code prototyping, and shipping ClearPath Care:
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {/* Gemini */}
             <div className="rounded-2xl border border-[#E3E3D4] bg-[#FFFFF0] p-6">
               <div className="flex flex-row items-center gap-3 sm:flex-col sm:items-start">
@@ -679,15 +661,15 @@ export default function RulaAppraisalPage() {
               <ul className="mt-4 space-y-2 text-base font-normal text-[#333F3C] leading-[1.5] !pl-0">
                 <li className="flex items-start gap-2.5">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#184E47]" />
-                  <span>Product strategy and UX architecture.</span>
+                  <span>Market research, product strategy, and UX architecture.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#184E47]" />
-                  <span>Prompt engineering for interactive prototyping.</span>
+                  <span>Prompt engineering for rapid code prototyping.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#184E47]" />
-                  <span>Presentation layout and design rationale.</span>
+                  <span>Case study structure and design rationale.</span>
                 </li>
               </ul>
             </div>
@@ -724,11 +706,11 @@ export default function RulaAppraisalPage() {
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#184E47]" />
-                  <span>Light and Dark mode theme tokens.</span>
+                  <span>WCAG 2.2 AA/AAA Light and Dark mode theme tokens.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#184E47]" />
-                  <span>Live responsive deployment.</span>
+                  <span>Live responsive prototype hosting.</span>
                 </li>
               </ul>
             </div>
@@ -771,79 +753,85 @@ export default function RulaAppraisalPage() {
                 </li>
               </ul>
             </div>
+
+            {/* Vercel */}
+            <div className="rounded-2xl border border-[#E3E3D4] bg-[#FFFFF0] p-6">
+              <div className="flex flex-row items-center gap-3 sm:flex-col sm:items-start">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F4EE] text-[#184E47]">
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-5 w-5"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 4L22 20H2L12 4Z" />
+                  </svg>
+                </span>
+                <h3 className="font-serif text-xl font-bold text-[#18201E] leading-[1.2]">
+                  Vercel
+                </h3>
+              </div>
+              <ul className="mt-4 space-y-2 text-base font-normal text-[#333F3C] leading-[1.5] !pl-0">
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#184E47]" />
+                  <span>Zero-config Next.js edge deployments.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#184E47]" />
+                  <span>Instant preview URLs for rapid iteration.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#184E47]" />
+                  <span>Production analytics and Core Web Vitals tracking.</span>
+                </li>
+              </ul>
+            </div>
+
+            {/* GitHub */}
+            <div className="rounded-2xl border border-[#E3E3D4] bg-[#FFFFF0] p-6">
+              <div className="flex flex-row items-center gap-3 sm:flex-col sm:items-start">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F4EE] text-[#184E47]">
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-5 w-5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                    <path d="M9 18c-4.51 2-5-2-7-2" />
+                  </svg>
+                </span>
+                <h3 className="font-serif text-xl font-bold text-[#18201E] leading-[1.2]">
+                  GitHub
+                </h3>
+              </div>
+              <ul className="mt-4 space-y-2 text-base font-normal text-[#333F3C] leading-[1.5] !pl-0">
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#184E47]" />
+                  <span>Version control for tokens and components.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#184E47]" />
+                  <span>Automated CI/CD deployment triggers to Vercel.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#184E47]" />
+                  <span>Clean commit history across design and code iterations.</span>
+                </li>
+              </ul>
+            </div>
           </div>
         </section>
 
         {/* Credits Footer */}
         <footer className="border-t border-[#E3E3D4] pt-8 text-center text-sm font-normal text-[#4D5B57] leading-[1.5]">
-          Created by Ricardo Zea for appraisal test for Rula.
+          Designed and built by Ricardo Zea - ClearPath Care product design case study.
         </footer>
       </main>
-
-      {/* Preloaded Full-Screen Slide-Up Prototype Drawer */}
-      <div
-        aria-hidden={!isPrototypeOpen}
-        className={`fixed inset-0 z-50 flex flex-col bg-[#070e0c] transition-transform duration-500 ease-out ${
-          isPrototypeOpen
-            ? "translate-y-0 pointer-events-auto"
-            : "translate-y-full pointer-events-none"
-        }`}
-      >
-        <header className="flex items-center justify-between border-b border-[#2c3432] bg-[#18201E] px-4 py-2.5 text-sm text-[#dae4e1]">
-          <a
-            href="#close-prototype"
-            onClick={(e) => {
-              e.preventDefault();
-              setIsPrototypeOpen(false);
-            }}
-            className="group rula-drawer-back inline-flex items-center gap-2 rounded-md bg-[#2c3432] px-3 py-1.5 font-medium hover:bg-[#3a4542] transition-colors"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:-translate-x-0.5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.25"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <line x1="19" y1="12" x2="5" y2="12" />
-              <polyline points="12 19 5 12 12 5" />
-            </svg>
-            <span>Back to Presentation (ESC)</span>
-          </a>
-
-          <a
-            href="https://www.figma.com/make/NNNd7daHfl6wLTiWbjaK3j/Rula---Product-Designer-Appraisal-Task?code-node-id=0-6&p=f&t=rG3fNKlEJHMLzByS-0&fullscreen=1"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group rula-drawer-make inline-flex items-center gap-2 rounded-md border border-[#81b6ae]/40 px-3 py-1.5 font-medium hover:bg-[#81b6ae]/10 transition-colors"
-          >
-            <span>Open in Figma Make (Make a Copy)</span>
-            <svg
-              viewBox="0 0 24 24"
-              className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.25"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <line x1="7" y1="17" x2="17" y2="7" />
-              <polyline points="7 7 17 7 17 17" />
-            </svg>
-          </a>
-        </header>
-
-        <iframe
-          src="https://rula-appraisal.figma.site/"
-          title="Rula - Product Designer Appraisal Task"
-          className="w-full flex-1 border-0"
-          allow="clipboard-write; fullscreen"
-        />
-      </div>
     </div>
   );
 }
