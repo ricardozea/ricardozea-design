@@ -7,6 +7,7 @@ import RevealController from "../components/RevealController";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/react";
 import LazyBackToTop from "../components/LazyBackToTop";
+import ClarityInit from "../components/ClarityInit";
 import ProjectPageBodyClass from "../components/ProjectPageBodyClass";
 import SmoothScroll from "../components/SmoothScroll";
 
@@ -154,6 +155,7 @@ export default function RootLayout({ children }) {
 					<RevealController />
 					<Analytics />
 					<SpeedInsights />
+					<ClarityInit />
 					<Script
 						src="https://www.googletagmanager.com/gtag/js?id=G-4L4E6WN5QJ"
 						strategy="lazyOnload"
