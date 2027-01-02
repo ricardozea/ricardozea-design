@@ -1,0 +1,56 @@
+***
+Collection Name: "ClearPath Care"
+Color Space: OKLCH
+
+Save this JSON file to restore this color ramp here on Color-Ramp.com. Both ".json" or ".txt" file extensions are supported.
+
+This JSON file is NOT to be used with the Figma plugin. For that, use the provided Dual Ramps or Single Ramp JSON formats.
+***
+
+{
+  "collections": [
+    {
+      "id": "_5hhbvztka",
+      "name": "ClearPath Care",
+      "createdAt": "2026-12-23T01:09:40.705Z",
+      "colors": [
+        {
+          "id": "_pvwem3w7h",
+          "name": "Pine",
+          "base": "#184e47",
+          "vibrancy": 0,
+          "defaultMode": "light"
+        },
+        {
+          "id": "_s9qfdk4f1",
+          "name": "Forest",
+          "base": "#115239",
+          "vibrancy": 0,
+          "defaultMode": "light"
+        },
+        {
+          "id": "_he1nwsuhn",
+          "name": "Plum",
+          "base": "#52337a",
+          "vibrancy": 0,
+          "defaultMode": "light"
+        },
+        {
+          "id": "_bprm1yixs",
+          "name": "Slate Neutral",
+          "base": "#4d5b57",
+          "vibrancy": 0,
+          "defaultMode": "light"
+        },
+        {
+          "id": "_uniwc2gzp",
+          "name": "Warm Ivory",
+          "base": "#e3e3d4",
+          "vibrancy": 0,
+          "defaultMode": "light"
+        }
+      ],
+      "tokenCount": 5
+    }
+  ]
+}
